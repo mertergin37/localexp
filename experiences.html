@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deneyimler - LocalExp | Türkiye'nin En İyi Yerel Deneyimleri</title>
+    <meta name="description" content="LocalExp ile Türkiye'deki en güzel yerel deneyimleri keşfedin. Kapadokya balon turları, İstanbul kültür turları ve daha fazlası için hemen rezervasyon yapın.">
+    <meta name="keywords" content="LocalExp, Türkiye deneyimleri, yerel turlar, rezervasyon, Kapadokya, İstanbul, Antalya">
+    <link rel="icon" type="image/png" href="Local.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=1769769851200">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                    <div class="gyg-nav-links">
+                        <div class="gyg-dropdown">
+                            <button class="gyg-nav-link">
+                                Görülecek yerler
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="currentColor">
+                                    <path d="M6 8L0 2L1.4 0.6L6 5.2L10.6 0.6L12 2L6 8Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="gyg-dropdown">
+                            <button class="gyg-nav-link">
+                                Yapılacak Şeyler
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="currentColor">
+                                    <path d="M6 8L0 2L1.4 0.6L6 5.2L10.6 0.6L12 2L6 8Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="gyg-dropdown">
+                            <button class="gyg-nav-link">
+                                Gezi İlhamı
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="currentColor">
+                                    <path d="M6 8L0 2L1.4 0.6L6 5.2L10.6 0.6L12 2L6 8Z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="gyg-nav-right">
+                    <a href="supplier.html" class="gyg-nav-btn supplier-btn" style="text-decoration: none;">
+                        <span class="gyg-nav-text">Tedarikçi olun</span>
+                    </a>
+                    <button class="gyg-nav-btn gyg-wishlist-btn" onclick="window.location.href='wishlist.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="experiences-header">
+            <div class="experiences-container">
+                <h1 class="experiences-title">Türkiye'deki Deneyimler</h1>
+                <p class="experiences-subtitle">Yerel rehberlerle unutulmaz anılar yaşayın</p>
+                
+                <!-- Search and Filters -->
+                <div class="experiences-search">
+                    <div class="search-filters-container">
+                        <div class="search-box-exp">
+                            <input type="text" placeholder="Deneyim ara..." class="search-input-exp" id="exp-search">
+                            <button class="search-btn-exp">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">Tümü</button>
+                            <button class="filter-btn" data-filter="macera">Macera</button>
+                            <button class="filter-btn" data-filter="kultur">Kültür</button>
+                            <button class="filter-btn" data-filter="yemek">Yemek</button>
+                            <button class="filter-btn" data-filter="doga">Doğa</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiences Grid -->
+        <section class="experiences-grid-section">
+            <div class="experiences-container">
+                <div class="experiences-grid" id="experiences-grid">
+                    <!-- Experience Card 1 -->
+                    <div class="experience-card" data-category="macera">
+                        <div class="card-image">
+                            <span class="card-emoji">🎈</span>
+                            <div class="card-badge">En Popüler</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.8 (245 yorum)</span>
+                            </div>
+                            <h3 class="card-title">Kapadokya Sıcak Hava Balonu Turu</h3>
+                            <p class="card-description">Gün doğumunda Kapadokya'nın büyüleyici manzarasını kuş bakışı görün.</p>
+                            <div class="card-details">
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    3 saat
+                                </span>
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    Max 8 kişi
+                                </span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price">
+                                    <span class="price-from">₺2.450'den başlayan fiyatlarla</span>
+                                </div>
+                                <a href="experience-detail.html?id=1" class="book-btn">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card 2 -->
+                    <div class="experience-card" data-category="kultur">
+                        <div class="card-image">
+                            <span class="card-emoji">🕌</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.9 (189 yorum)</span>
+                            </div>
+                            <h3 class="card-title">İstanbul Tarihi Yarımada Turu</h3>
+                            <p class="card-description">Sultanahmet, Ayasofya ve Topkapı Sarayı ile İstanbul'un tarihini keşfedin.</p>
+                            <div class="card-details">
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    6 saat
+                                </span>
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    Max 15 kişi
+                                </span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price">
+                                    <span class="price-from">₺850'den başlayan fiyatlarla</span>
+                                </div>
+                                <a href="experience-detail.html?id=2" class="book-btn">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card 3 -->
+                    <div class="experience-card" data-category="yemek">
+                        <div class="card-image">
+                            <span class="card-emoji">🍽️</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.7 (156 yorum)</span>
+                            </div>
+                            <h3 class="card-title">Gaziantep Mutfağı Deneyimi</h3>
+                            <p class="card-description">Yerel aşçılarla birlikte geleneksel Gaziantep yemeklerini öğrenin.</p>
+                            <div class="card-details">
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    4 saat
+                                </span>
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    Max 10 kişi
+                                </span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price">
+                                    <span class="price-from">₺650'den başlayan fiyatlarla</span>
+                                </div>
+                                <a href="experience-detail.html?id=3" class="book-btn">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card 4 -->
+                    <div class="experience-card" data-category="doga">
+                        <div class="card-image">
+                            <span class="card-emoji">🏔️</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.6 (98 yorum)</span>
+                            </div>
+                            <h3 class="card-title">Pamukkale Doğa Yürüyüşü</h3>
+                            <p class="card-description">Beyaz travertenlerde yürüyüş yapın ve termal havuzlarda rahatlayın.</p>
+                            <div class="card-details">
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    5 saat
+                                </span>
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    Max 12 kişi
+                                </span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price">
+                                    <span class="price-from">₺750'den başlayan fiyatlarla</span>
+                                </div>
+                                <a href="experience-detail.html?id=4" class="book-btn">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card 5 -->
+                    <div class="experience-card" data-category="macera">
+                        <div class="card-image">
+                            <span class="card-emoji">🪂</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.8 (134 yorum)</span>
+                            </div>
+                            <h3 class="card-title">Fethiye Yamaç Paraşütü</h3>
+                            <p class="card-description">Babadağ'dan Ölüdeniz'e muhteşem manzaralı paraşüt uçuşu yapın.</p>
+                            <div class="card-details">
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    2 saat
+                                </span>
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    1 kişi
+                                </span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price">
+                                    <span class="price-from">₺1.200'den başlayan fiyatlarla</span>
+                                </div>
+                                <a href="experience-detail.html?id=5" class="book-btn">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Card 6 -->
+                    <div class="experience-card" data-category="kultur">
+                        <div class="card-image">
+                            <span class="card-emoji">🏛️</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-text">4.7 (87 yorum)</span>
+                            </div>
+                            <h3 class="card-title">Efes Antik Kenti Turu</h3>
+                            <p class="card-description">Antik dünyanın en büyük şehirlerinden birini keşfedin.</p>
+                            <div class="card-details">
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                    4 saat
+                                </span>
+                                <span class="detail-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    Max 20 kişi
+                                </span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price">
+                                    <span class="price-from">₺550'den başlayan fiyatlarla</span>
+                                </div>
+                                <a href="experience-detail.html?id=6" class="book-btn">Rezervasyon Yap</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gyg-footer">
+        <div class="gyg-footer-container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="error-handler.js?v=1769769851200b"></script>
+    <script src="form-validator.js?v=1769769851200b"></script>
+    <script src="api-client.js?v=1769769851200b"></script>
+    <script src="filters.js?v=1769769851200b"></script>
+    <script src="customer-auth.js?v=1769769851200b"></script>
+    
+    <script>
+        // Experiences sayfası API entegrasyonu
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('🎯 Experiences page loaded');
+            
+            // API'nin yüklenip yüklenmediğini kontrol et
+            if (typeof api === 'undefined') {
+                console.error('❌ API Client yüklenmedi!');
+                return;
+            }
+            
+            // Deneyimleri yükle
+            await loadExperiences();
+            
+            async function loadExperiences() {
+                try {
+                    const experiences = await api.getExperiences();
+                    console.log('✅ Experiences loaded:', experiences.length);
+                    
+                    if (experiences.length > 0) {
+                        updateExperiencesGrid(experiences);
+                    }
+                } catch (error) {
+                    console.error('❌ Experiences loading error:', error);
+                }
+            }
+            
+            function updateExperiencesGrid(experiences) {
+                const experiencesGrid = document.querySelector('.experiences-grid');
+                if (!experiencesGrid) return;
+                
+                // Mevcut kartları temizle
+                experiencesGrid.innerHTML = '';
+                
+                // Yeni kartları ekle
+                experiences.forEach(exp => {
+                    const card = createExperienceCard(exp);
+                    experiencesGrid.appendChild(card);
+                });
+            }
+            
+            function createExperienceCard(experience) {
+                const card = document.createElement('div');
+                card.className = 'experience-card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="https://via.placeholder.com/300x200?text=${encodeURIComponent(experience.title)}" alt="${experience.title}">
+                        <button class="wishlist-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </button>
+                        <div class="card-badge">${experience.category || 'Deneyim'}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-rating">
+                            <div class="stars">
+                                ${'★'.repeat(Math.floor(experience.rating || 4.5))}${'☆'.repeat(5 - Math.floor(experience.rating || 4.5))}
+                            </div>
+                            <span class="rating-text">${experience.rating || '4.5'} (${Math.floor(Math.random() * 500) + 100} değerlendirme)</span>
+                        </div>
+                        <h3 class="card-title">${experience.title}</h3>
+                        <p class="card-description">${experience.short_description || experience.description.substring(0, 80) + '...'}</p>
+                        <div class="card-details">
+                            <span class="detail-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                                ${experience.duration || '2-3 saat'}
+                            </span>
+                            <span class="detail-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                ${experience.location}
+                            </span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">
+                                <span class="price-amount">${experience.price}₺</span>
+                                <span class="price-text">kişi başı</span>
+                            </div>
+                            <button class="book-btn" onclick="window.location.href='experience-detail.html?id=${experience.id}'">
+                                Rezervasyon Yap
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                return card;
+            }
+            
+            // Modal işlevselliği kaldırıldı - dil seçimi sadece ana sayfada
+        });
+    </script>
+</body>
+</html>

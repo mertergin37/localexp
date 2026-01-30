@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepet - LocalExp | Rezervasyon Sepeti</title>
+    <meta name="description" content="LocalExp sepetinizde seçtiğiniz deneyimleri görüntüleyin ve güvenli ödeme ile rezervasyonunuzu tamamlayın.">
+    <meta name="keywords" content="LocalExp sepet, rezervasyon, ödeme, Türkiye turları">
+    <link rel="icon" type="image/png" href="Local.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Sepet Sayfası Özel Stilleri */
+        .gyg-nav-btn.active {
+            background: #f0f7ff;
+            color: #0066cc;
+        }
+        
+        .gyg-nav-btn.active svg {
+            stroke: #0066cc;
+        }
+        
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .cart-header {
+            margin-bottom: 40px;
+        }
+        
+        .cart-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .cart-subtitle {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        /* Boş Sepet */
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            border: 2px dashed #e0e0e0;
+        }
+        
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+        }
+        
+        .empty-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+        }
+        
+        .empty-description {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .browse-btn {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .browse-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+        }
+        
+        /* Sepet İçeriği */
+        .cart-content {
+            display: none;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+        
+        .cart-content.has-items {
+            display: grid;
+        }
+        
+        .cart-items {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e6e6e6;
+        }
+        
+        .cart-items-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .items-count {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .clear-cart-btn {
+            background: none;
+            border: 1px solid #e0e0e0;
+            color: #666;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .clear-cart-btn:hover {
+            border-color: #ff4757;
+            color: #ff4757;
+        }
+        
+        /* Sepet Öğesi */
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 120px;
+            height: 90px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .item-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .cart-item:hover .item-image::before {
+            opacity: 1;
+        }
+        
+        .placeholder-icon {
+            font-size: 2rem;
+            opacity: 0.9;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .item-info {
+            margin-bottom: 12px;
+        }
+        
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .item-location {
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .item-date {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .item-participants {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0066cc;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+        
+        .quantity-btn:hover {
+            border-color: #0066cc;
+            color: #0066cc;
+        }
+        
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .quantity {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .remove-item-btn {
+            position: absolute;
+            top: 16px;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .remove-item-btn:hover {
+            color: #ff4757;
+        }
+        
+        /* Sepet Özeti */
+        .cart-summary {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e6e6e6;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        
+        .summary-label {
+            color: #666;
+        }
+        
+        .summary-value {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .summary-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 16px 0;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 24px;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .checkout-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+        }
+        
+        .secure-checkout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .secure-icon {
+            color: #28a745;
+        }
+        
+        /* Kupon Kodu */
+        .coupon-section {
+            margin-bottom: 20px;
+        }
+        
+        .coupon-toggle {
+            background: none;
+            border: none;
+            color: #0066cc;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-bottom: 12px;
+        }
+        
+        .coupon-form {
+            display: none;
+            gap: 8px;
+        }
+        
+        .coupon-form.show {
+            display: flex;
+        }
+        
+        .coupon-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .coupon-input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .apply-coupon-btn {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .apply-coupon-btn:hover {
+            background: #0052a3;
+        }
+        
+        /* Mobil Responsive */
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 20px 16px;
+            }
+            
+            .cart-title {
+                font-size: 2rem;
+            }
+            
+            .cart-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .cart-summary {
+                position: static;
+                order: -1;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .item-image {
+                width: 100%;
+                height: 120px;
+            }
+            
+            .item-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            
+            .quantity-controls {
+                align-self: flex-end;
+            }
+            
+            .empty-cart {
+                padding: 60px 20px;
+            }
+            
+            .empty-icon {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .empty-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <a href="supplier.html" class="gyg-nav-btn supplier-btn" style="text-decoration: none;">
+                        <span class="gyg-nav-text">Tedarikçi olun</span>
+                    </a>
+                    <button class="gyg-nav-btn gyg-wishlist-btn" onclick="window.location.href='wishlist.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                        <span class="cart-badge" id="cartBadge">2</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn" id="profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="cart-container">
+            <!-- Sayfa Başlığı -->
+            <div class="cart-header">
+                <h1 class="cart-title">Sepetiniz</h1>
+                <p class="cart-subtitle">Seçtiğiniz deneyimleri gözden geçirin ve rezervasyonunuzu tamamlayın</p>
+            </div>
+
+            <!-- Boş Sepet -->
+            <div id="emptyCart" class="empty-cart" style="display: none;">
+                <div class="empty-icon">🛒</div>
+                <h2 class="empty-title">Sepetiniz boş</h2>
+                <p class="empty-description">Harika deneyimler keşfedin ve sepetinize ekleyerek rezervasyon yapmaya başlayın</p>
+                <a href="experiences.html" class="browse-btn">Deneyimleri Keşfet</a>
+            </div>
+
+            <!-- Sepet İçeriği -->
+            <div id="cartContent" class="cart-content has-items">
+                <!-- Sepet Öğeleri -->
+                <div class="cart-items">
+                    <div class="cart-items-header">
+                        <span class="items-count" id="itemsCount">2 deneyim</span>
+                        <button class="clear-cart-btn" onclick="clearCart()">Sepeti Temizle</button>
+                    </div>
+
+                    <div class="cart-items-list" id="cartItemsList">
+                        <!-- Demo Sepet Öğesi 1 -->
+                        <div class="cart-item" data-id="1">
+                            <button class="remove-item-btn" onclick="removeFromCart(1)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                            </button>
+                            
+                            <div class="item-image">
+                                <div class="placeholder-icon">🏛️</div>
+                            </div>
+                            
+                            <div class="item-details">
+                                <div class="item-info">
+                                    <h3 class="item-title">Ayasofya ve Sultanahmet Turu</h3>
+                                    <div class="item-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                        İstanbul, Türkiye
+                                    </div>
+                                    <div class="item-date">📅 28 Ocak 2026, Salı - 10:00</div>
+                                    <div class="item-participants">👥 2 yetişkin</div>
+                                </div>
+                                
+                                <div class="item-actions">
+                                    <div class="item-price">₺178</div>
+                                    <div class="quantity-controls">
+                                        <button class="quantity-btn" onclick="updateQuantity(1, -1)">−</button>
+                                        <span class="quantity">2</span>
+                                        <button class="quantity-btn" onclick="updateQuantity(1, 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Demo Sepet Öğesi 2 -->
+                        <div class="cart-item" data-id="2">
+                            <button class="remove-item-btn" onclick="removeFromCart(2)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                </svg>
+                            </button>
+                            
+                            <div class="item-image">
+                                <div class="placeholder-icon">🏔️</div>
+                            </div>
+                            
+                            <div class="item-details">
+                                <div class="item-info">
+                                    <h3 class="item-title">Kapadokya Balon Turu</h3>
+                                    <div class="item-location">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                            <circle cx="12" cy="10" r="3"/>
+                                        </svg>
+                                        Kapadokya, Türkiye
+                                    </div>
+                                    <div class="item-date">📅 30 Ocak 2026, Perşembe - 05:30</div>
+                                    <div class="item-participants">👥 1 yetişkin</div>
+                                </div>
+                                
+                                <div class="item-actions">
+                                    <div class="item-price">₺299</div>
+                                    <div class="quantity-controls">
+                                        <button class="quantity-btn" onclick="updateQuantity(2, -1)" disabled>−</button>
+                                        <span class="quantity">1</span>
+                                        <button class="quantity-btn" onclick="updateQuantity(2, 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sepet Özeti -->
+                <div class="cart-summary">
+                    <h3 class="summary-title">Rezervasyon Özeti</h3>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Ara toplam</span>
+                        <span class="summary-value" id="subtotal">₺477</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Hizmet bedeli</span>
+                        <span class="summary-value" id="serviceFee">₺23,85</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span class="summary-label">Vergiler</span>
+                        <span class="summary-value" id="taxes">₺47,70</span>
+                    </div>
+                    
+                    <div class="coupon-section">
+                        <button class="coupon-toggle" onclick="toggleCoupon()">Kupon kodunuz var mı?</button>
+                        <div class="coupon-form" id="couponForm">
+                            <input type="text" class="coupon-input" placeholder="Kupon kodunu girin" id="couponInput">
+                            <button class="apply-coupon-btn" onclick="applyCoupon()">Uygula</button>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-total">
+                        <span>Toplam</span>
+                        <span id="total">₺548,55</span>
+                    </div>
+                    
+                    <button class="checkout-btn" onclick="proceedToCheckout()">Ödemeye Geç</button>
+                    
+                    <div class="secure-checkout">
+                        <svg class="secure-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <circle cx="12" cy="16" r="1"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        Güvenli ödeme
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gyg-footer">
+        <div class="gyg-footer-container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="error-handler.js?v=1769769851200"></script>
+    <script src="form-validator.js?v=1769769851200"></script>
+    <script src="api-client.js?v=1769769851200"></script>
+    <script src="customer-auth.js?v=1769769851200"></script>
+    <script>
+        // Sepet API entegrasyonu
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('🛒 Cart page loaded');
+            
+            // API'nin yüklenip yüklenmediğini kontrol et
+            if (typeof api === 'undefined') {
+                console.error('❌ API Client yüklenmedi!');
+                showFallbackCart(); // Fallback olarak eski sistemi kullan
+                return;
+            }
+            
+            // Kullanıcı kontrolü
+            const currentUser = api.getCurrentUser();
+            if (!currentUser) {
+                showEmptyState('Sepetinizi görüntülemek için giriş yapmalısınız');
+                return;
+            }
+            
+            // Sepet içeriğini yükle
+            await loadCartItems();
+            
+            async function loadCartItems() {
+                try {
+                    const cartItems = await api.getCart();
+                    console.log('✅ Cart items loaded:', cartItems.length);
+                    
+                    if (cartItems.length === 0) {
+                        showEmptyState();
+                    } else {
+                        updateCartFromAPI(cartItems);
+                    }
+                } catch (error) {
+                    console.error('❌ Cart loading error:', error);
+                    showFallbackCart(); // Hata durumunda fallback
+                }
+            }
+            
+            function showEmptyState(message = 'Sepetiniz boş') {
+                const emptyCart = document.getElementById('emptyCart');
+                const cartContent = document.getElementById('cartContent');
+                
+                if (emptyCart && cartContent) {
+                    emptyCart.style.display = 'block';
+                    cartContent.style.display = 'none';
+                    
+                    // Mesajı güncelle
+                    const emptyMessage = emptyCart.querySelector('p');
+                    if (emptyMessage) {
+                        emptyMessage.textContent = message;
+                    }
+                }
+            }
+            
+            function updateCartFromAPI(cartItems) {
+                // API'den gelen verileri eski format'a çevir
+                const formattedCart = cartItems.map(item => ({
+                    id: item.id,
+                    title: item.title,
+                    location: item.location,
+                    date: item.booking_date ? new Date(item.booking_date).toLocaleDateString('tr-TR') : 'Tarih seçilmedi',
+                    participants: `${item.quantity} kişi`,
+                    price: item.price,
+                    quantity: item.quantity,
+                    icon: getCategoryIcon(item.category)
+                }));
+                
+                // Global cart değişkenini güncelle
+                window.cart = formattedCart;
+                updateCartDisplay();
+            }
+            
+            function getCategoryIcon(category) {
+                const icons = {
+                    'Kültür': '🏛️',
+                    'Macera': '🏔️',
+                    'Tekne Turu': '🚤',
+                    'Yemek': '🍽️',
+                    'Doğa': '🌿'
+                };
+                return icons[category] || '🎯';
+            }
+            
+            function showFallbackCart() {
+                // Eski demo cart sistemini kullan
+                console.log('📦 Using fallback cart system');
+                initializeFallbackCart();
+            }
+            
+            // Tedarikçi butonu
+            const supplierBtn = document.querySelector('.supplier-btn');
+            if (supplierBtn) {
+                supplierBtn.addEventListener('click', function() {
+                    window.location.href = 'supplier.html';
+                });
+            }
+            
+            // API sepet işlemleri için event listeners
+            document.addEventListener('click', async function(e) {
+                if (e.target.closest('.remove-item-btn')) {
+                    const itemId = e.target.closest('[data-id]').dataset.id;
+                    await removeFromCartAPI(itemId);
+                }
+            });
+            
+            async function removeFromCartAPI(itemId) {
+                if (typeof api !== 'undefined' && api.getCurrentUser()) {
+                    try {
+                        await api.removeFromCart(itemId);
+                        await loadCartItems(); // Sepeti yeniden yükle
+                        showNotification('Ürün sepetten kaldırıldı', 'success');
+                        
+                        // Sepet badge'ini güncelle
+                        if (window.updateCartBadge) {
+                            window.updateCartBadge();
+                        }
+                    } catch (error) {
+                        console.error('❌ Remove from cart error:', error);
+                        // Fallback olarak eski sistemi kullan
+                        removeFromCart(parseInt(itemId));
+                    }
+                } else {
+                    // Fallback olarak eski sistemi kullan
+                    removeFromCart(parseInt(itemId));
+                }
+            }
+        });
+        
+        // Fallback cart sistemi (eski kod)
+        function initializeFallbackCart() {
+            window.cart = [
+                {
+                    id: 1,
+                    title: "Ayasofya ve Sultanahmet Turu",
+                    location: "İstanbul, Türkiye",
+                    date: "28 Ocak 2026, Salı - 10:00",
+                    participants: "2 yetişkin",
+                    price: 89,
+                    quantity: 2,
+                    icon: "🏛️"
+                },
+                {
+                    id: 2,
+                    title: "Kapadokya Balon Turu",
+                    location: "Kapadokya, Türkiye", 
+                    date: "30 Ocak 2026, Perşembe - 05:30",
+                    participants: "1 yetişkin",
+                    price: 299,
+                    quantity: 1,
+                    icon: "🏔️"
+                }
+            ];
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const emptyCart = document.getElementById('emptyCart');
+            const cartContent = document.getElementById('cartContent');
+            const itemsCount = document.getElementById('itemsCount');
+            const cartBadge = document.getElementById('cartBadge');
+            
+            const cart = window.cart || [];
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartContent.style.display = 'none';
+                if (cartBadge) cartBadge.textContent = '0';
+            } else {
+                emptyCart.style.display = 'none';
+                cartContent.style.display = 'grid';
+                cartContent.classList.add('has-items');
+                
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (itemsCount) itemsCount.textContent = `${cart.length} deneyim`;
+                if (cartBadge) cartBadge.textContent = totalItems.toString();
+                
+                updateSummary();
+            }
+        }
+
+        function updateSummary() {
+            const cart = window.cart || [];
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const serviceFee = subtotal * 0.05;
+            const taxes = subtotal * 0.10;
+            const total = subtotal + serviceFee + taxes;
+            
+            document.getElementById('subtotal').textContent = `₺${subtotal.toFixed(2)}`;
+            document.getElementById('serviceFee').textContent = `₺${serviceFee.toFixed(2)}`;
+            document.getElementById('taxes').textContent = `₺${taxes.toFixed(2)}`;
+            document.getElementById('total').textContent = `₺${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(itemId) {
+            window.cart = window.cart.filter(item => item.id !== itemId);
+            
+            const itemElement = document.querySelector(`[data-id="${itemId}"]`);
+            if (itemElement) {
+                itemElement.style.transform = 'scale(0)';
+                itemElement.style.opacity = '0';
+                setTimeout(() => {
+                    itemElement.remove();
+                    updateCartDisplay();
+                }, 300);
+            }
+            
+            showNotification('Deneyim sepetten kaldırıldı', 'success');
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = window.cart.find(item => item.id === itemId);
+            if (item) {
+                const newQuantity = item.quantity + change;
+                if (newQuantity > 0) {
+                    item.quantity = newQuantity;
+                    
+                    const quantityElement = document.querySelector(`[data-id="${itemId}"] .quantity`);
+                    const priceElement = document.querySelector(`[data-id="${itemId}"] .item-price`);
+                    const minusBtn = document.querySelector(`[data-id="${itemId}"] .quantity-btn:first-child`);
+                    
+                    if (quantityElement) quantityElement.textContent = newQuantity;
+                    if (priceElement) priceElement.textContent = `₺${(item.price * newQuantity)}`;
+                    if (minusBtn) minusBtn.disabled = newQuantity === 1;
+                    
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Sepeti tamamen temizlemek istediğinizden emin misiniz?')) {
+                window.cart = [];
+                updateCartDisplay();
+                showNotification('Sepet temizlendi', 'success');
+            }
+        }
+
+        function toggleCoupon() {
+            const couponForm = document.getElementById('couponForm');
+            couponForm.classList.toggle('show');
+        }
+
+        function applyCoupon() {
+            const couponInput = document.getElementById('couponInput');
+            const couponCode = couponInput.value.trim().toUpperCase();
+            
+            if (couponCode === 'LOCALEXP10') {
+                showNotification('%10 indirim uygulandı!', 'success');
+                couponInput.value = '';
+                toggleCoupon();
+            } else if (couponCode === '') {
+                showNotification('Lütfen kupon kodunu girin', 'error');
+            } else {
+                showNotification('Geçersiz kupon kodu', 'error');
+            }
+        }
+
+        function proceedToCheckout() {
+            const cart = window.cart || [];
+            if (cart.length === 0) {
+                showNotification('Sepetiniz boş', 'error');
+                return;
+            }
+            
+            localStorage.setItem('checkoutCart', JSON.stringify(cart));
+            
+            showNotification('Ödeme sayfasına yönlendiriliyor...', 'info');
+            setTimeout(() => {
+                window.location.href = 'booking-confirmation.html';
+            }, 1000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+
+            document.body.appendChild(notification);
+
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', () => {
+                notification.remove();
+            });
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+        }
+    </script>
+</body>
+</html>

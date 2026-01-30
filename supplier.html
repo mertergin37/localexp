@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tedarikçi Olun - LocalExp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Tedarikçi Sayfası Özel Stilleri */
+        .supplier-hero {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .supplier-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" fill="rgba(255,255,255,0.1)"><path d="M0,100 C150,200 350,0 500,100 C650,200 850,0 1000,100 L1000,300 L0,300 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .supplier-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .supplier-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .supplier-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .supplier-cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .supplier-cta-button:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Özellikler Bölümü */
+        .supplier-features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e6e6e6;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        /* İstatistikler */
+        .supplier-stats {
+            background: linear-gradient(135deg, #333 0%, #555 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff6b35;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Müşteri Yorumları */
+        .supplier-testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 60px;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-radius: 20px;
+            position: relative;
+            border-left: 5px solid #0066cc;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .testimonial-company {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Nasıl Başlarım */
+        .supplier-steps {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #0066cc;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .step-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* CTA Bölümü */
+        .supplier-final-cta {
+            background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .final-cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .final-cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .final-cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        /* Mobil Responsive */
+        @media (max-width: 768px) {
+            .supplier-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .supplier-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .features-grid,
+            .stats-grid,
+            .testimonials-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .feature-card,
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .final-cta-content h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Modal Stilleri - index.html'den kopyalanan */
+        .language-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .language-modal.show {
+            display: flex;
+        }
+        
+        .language-modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .language-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .language-tabs {
+            display: flex;
+            gap: 0;
+        }
+        
+        .language-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .language-tab.active {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+        
+        .language-tab.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .language-modal-close {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 24px;
+        }
+        
+        .language-modal-close:hover {
+            background: #f5f5f5;
+        }
+        
+        .language-modal-body {
+            padding: 24px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .language-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .language-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .language-item:hover {
+            border-color: #0066cc;
+            background: #f8f9ff;
+        }
+        
+        .language-item.selected {
+            border-color: #0066cc;
+            background: #f0f7ff;
+        }
+        
+        .language-name {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .language-check {
+            color: #0066cc;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        /* Profil Modal Stilleri */
+        .profile-modal-content {
+            padding: 0;
+        }
+        
+        .profile-login-section-modal {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .profile-login-section-modal:hover {
+            background: #f8f9fa;
+        }
+        
+        .profile-login-icon-modal {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e8f4fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+        }
+        
+        .profile-login-icon-modal svg {
+            color: #0066cc;
+        }
+        
+        .profile-login-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .profile-divider-modal {
+            height: 1px;
+            background: #f0f0f0;
+            margin: 16px 0;
+        }
+        
+        .profile-menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .profile-menu-item-modal {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            border-radius: 8px;
+        }
+        
+        .profile-menu-item-modal:hover {
+            background: #f8f9fa;
+        }
+        
+        .profile-item-icon-modal {
+            width: 32px;
+            height: 32px;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-item-icon-modal svg {
+            color: #666;
+        }
+        
+        .profile-item-content-modal {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .profile-item-title-modal {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        
+        .profile-item-subtitle-modal {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .profile-notification-badge-modal {
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: auto;
+            margin-right: 8px;
+        }
+        
+        .profile-arrow-modal {
+            color: #999;
+            margin-left: auto;
+        }
+        
+        /* Modern Giriş Modal Stilleri */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show,
+        .modal[style*="block"] {
+            display: flex !important;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modern-login {
+            max-width: 480px;
+            width: 95%;
+        }
+        
+        .modern-header {
+            padding: 16px 20px 0;
+            border: none;
+            justify-content: flex-end;
+        }
+        
+        .modern-close {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            font-size: 24px;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modern-close:hover {
+            background: #f5f5f5;
+        }
+        
+        .modern-body {
+            padding: 20px 40px 40px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .login-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 16px 0;
+            line-height: 1.2;
+        }
+        
+        .login-subtitle {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .login-benefits {
+            margin-bottom: 32px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .benefit-icon {
+            width: 20px;
+            height: 20px;
+            background: #0066cc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            background: white;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .social-btn:hover {
+            border-color: #ccc;
+            background: #f8f9fa;
+        }
+        
+        .email-form {
+            margin-bottom: 24px;
+        }
+        
+        .modern-form-group {
+            margin-bottom: 16px;
+        }
+        
+        .modern-form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: border-color 0.2s ease;
+            box-sizing: border-box;
+            background: white;
+        }
+        
+        .modern-form-group input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .modern-form-group input::placeholder {
+            color: #999;
+        }
+        
+        .continue-btn {
+            width: 100%;
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        .continue-btn:hover {
+            background: #0052a3;
+        }
+        
+        .terms-text {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .terms-link {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+        
+        .terms-link:hover {
+            color: #0052a3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <button class="gyg-nav-btn home-btn">
+                        <span class="gyg-nav-text">Ana Sayfa</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-wishlist-btn" onclick="window.location.href='wishlist.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn" onclick="window.location.href='cart.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                        <span class="cart-badge" id="cartBadge">2</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn" id="profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="supplier-hero">
+            <div class="supplier-hero-content">
+                <h1>LocalExp'te Tedarikçi Olun</h1>
+                <p>Türkiye'nin en büyük yerel deneyim platformunda işinizi büyütün. Milyonlarca gezginle buluşun ve gelirinizi artırın.</p>
+                <a href="#register" class="supplier-cta-button">Hemen Başlayın</a>
+            </div>
+        </section>
+
+        <!-- Özellikler -->
+        <section class="supplier-features">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Küresel Erişim</h3>
+                    <p>35.000+ ortağımız ve 20.000+ seyahat içerik üreticimiz ile dünya çapında müşterilere ulaşın.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Ön Maliyet Yok</h3>
+                    <p>Sadece tamamlanan rezervasyonlardan komisyon alırız. Tüm ödeme sağlayıcı ücretleri bizden.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Kalite Odaklı</h3>
+                    <p>Sadece en iyi aktivitelerin onaylandığı seçkin bir pazarda öne çıkın ve güvenle büyüyün.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analitik ve İçgörüler</h3>
+                    <p>Envanterinizi optimize etmek, talebi yönetmek ve fiyatlandırmayı iyileştirmek için analitik araçlarımızı kullanın.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>250+ Entegrasyon</h3>
+                    <p>Mevcut sistemlerinizi kullanmaya devam edin. Yeni iş akışlarına gerek yok, kolay entegrasyon.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Güvenilir Ortak</h3>
+                    <p>Şeffaf ve güvenilir bir ortakla işinizi ölçeklendirin. 35.000+ tedarikçinin güvendiği platform.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- İstatistikler -->
+        <section class="supplier-stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">35K+</span>
+                    <span class="stat-label">Güvenilen Tedarikçi</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5M+</span>
+                    <span class="stat-label">Aylık Ziyaretçi</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Ülke ve Şehir</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">%95</span>
+                    <span class="stat-label">Müşteri Memnuniyeti</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Müşteri Yorumları -->
+        <section class="supplier-testimonials">
+            <div class="testimonials-container">
+                <h2 class="section-title">Tedarikçilerimiz Ne Diyor?</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"LocalExp'in pazarlama yetenekleri kendi başımıza ulaşabileceğimizin çok ötesinde. Tanıtım çabaları paha biçilmez oldu."</p>
+                        <div class="testimonial-author">Ahmet Yılmaz</div>
+                        <div class="testimonial-company">Kurucu, İstanbul Turları</div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Platform sayesinde rezervasyonlarımız %300 arttı. Müşteri hizmetleri ekibi her zaman yardımcı oluyor."</p>
+                        <div class="testimonial-author">Zeynep Kaya</div>
+                        <div class="testimonial-company">Genel Müdür, Kapadokya Macera</div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Entegrasyon çok kolaydı ve mevcut sistemlerimizi kullanmaya devam edebildik. Harika bir deneyim!"</p>
+                        <div class="testimonial-author">Mehmet Özkan</div>
+                        <div class="testimonial-company">Sahip, Antalya Deniz Turları</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nasıl Başlarım -->
+        <section class="supplier-steps">
+            <div class="steps-container">
+                <h2 class="section-title" style="text-align: center; color: #333;">Nasıl Başlarım?</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Kayıt Olun</h3>
+                        <p>Hızlı ve kolay kayıt formumuzu doldurun. Onay süreci sadece 24-48 saat sürer.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Aktivitelerinizi Ekleyin</h3>
+                        <p>Deneyimlerinizi detaylı açıklamalar ve çekici fotoğraflarla platformumuza yükleyin.</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Rezervasyon Alın</h3>
+                        <p>Müşteriler rezervasyon yapmaya başlasın, siz de kazanmaya başlayın!</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Büyüyün</h3>
+                        <p>Analitik araçlarımızla performansınızı takip edin ve işinizi sürekli geliştirin.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="supplier-final-cta">
+            <div class="final-cta-content">
+                <h2>Bugün Başlayın!</h2>
+                <p>Türkiye'nin en büyük yerel deneyim platformunda yerinizi alın ve işinizi bir sonraki seviyeye taşıyın.</p>
+                <a href="agent-register.html" class="supplier-cta-button">Tedarikçi Kaydı</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gyg-footer">
+        <div class="gyg-footer-container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Müşteri Giriş Modalı -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content modern-login">
+            <div class="modal-header modern-header">
+                <button class="close modern-close" onclick="closeLoginModal()">×</button>
+            </div>
+            <div class="modal-body modern-body">
+                <div class="login-header">
+                    <h2>Oturum açın veya kaydolun</h2>
+                    <p class="login-subtitle">LocalExp hesabınızla daha kolay rezervasyon yapın ve biletlerinize herhangi bir cihazdan erişin.</p>
+                </div>
+                
+                <div class="login-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span>Bana e-posta ile indirimleri ve diğer teklifleri gönderin. Ayarlarınızdan dilediğiniz zaman devre dışı bırakabilirsiniz</span>
+                    </div>
+                </div>
+                
+                <div class="social-login">
+                    <button class="social-btn google-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Google
+                    </button>
+                    
+                    <button class="social-btn apple-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                        Apple
+                    </button>
+                    
+                    <button class="social-btn facebook-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Facebook
+                    </button>
+                </div>
+                
+                <div class="email-form">
+                    <form id="modernLoginForm">
+                        <div class="form-group modern-form-group">
+                            <input type="email" id="modernEmail" placeholder="E-posta adresi" required>
+                        </div>
+                        <button type="submit" class="continue-btn">E-posta ile devam et</button>
+                    </form>
+                </div>
+                
+                <div class="terms-text">
+                    Bir hesap oluşturarak <a href="#" class="terms-link">Hüküm ve Koşullarımızı</a> kabul etmiş olursunuz. <a href="#" class="terms-link">Gizlilik Politikası</a> inceleyin.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profil Modalı -->
+    <div id="profileModal" class="language-modal">
+        <div class="language-modal-content">
+            <div class="language-modal-header">
+                <div class="language-tabs">
+                    <button class="language-tab active">
+                        👤 Profil
+                    </button>
+                </div>
+                <button class="language-modal-close" id="profile-modal-close">×</button>
+            </div>
+            
+            <div class="language-modal-body">
+                <div class="profile-modal-content">
+                    <div class="profile-login-section-modal">
+                        <div class="profile-login-icon-modal">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12l2 2 4-4"/>
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/>
+                            </svg>
+                        </div>
+                        <span class="profile-login-text">Oturum açın veya kaydolun</span>
+                    </div>
+                    
+                    <div class="profile-divider-modal"></div>
+                    
+                    <div class="profile-menu-items">
+                        <div class="profile-menu-item-modal">
+                            <div class="profile-item-icon-modal">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 17h5l-5 5-5-5h5v-13z"/>
+                                </svg>
+                            </div>
+                            <div class="profile-item-content-modal">
+                                <span class="profile-item-title-modal">Güncellemeler</span>
+                                <span class="profile-notification-badge-modal">1</span>
+                            </div>
+                            <svg class="profile-arrow-modal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,18 15,12 9,6"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="profile-menu-item-modal">
+                            <div class="profile-item-icon-modal">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V12a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                            </div>
+                            <div class="profile-item-content-modal">
+                                <span class="profile-item-title-modal">Görünüm</span>
+                                <span class="profile-item-subtitle-modal">Her zaman aydınlık</span>
+                            </div>
+                            <svg class="profile-arrow-modal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,18 15,12 9,6"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="profile-divider-modal"></div>
+                        
+                        <div class="profile-menu-item-modal">
+                            <div class="profile-item-icon-modal">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </div>
+                            <span class="profile-item-title-modal">Destek</span>
+                        </div>
+                        
+                        <div class="profile-menu-item-modal">
+                            <div class="profile-item-icon-modal">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="9" cy="9" r="2"/>
+                                    <path d="M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                                </svg>
+                            </div>
+                            <span class="profile-item-title-modal">Uygulamayı indir</span>
+                        </div>
+                        
+                        <div class="profile-divider-modal"></div>
+                        
+                        <div class="profile-menu-item-modal" id="logout-item" style="display: none;">
+                            <div class="profile-item-icon-modal">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16,17 21,12 16,7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                            </div>
+                            <span class="profile-item-title-modal">Çıkış yap</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="customer-auth.js"></script>
+    <script>
+        // Ana sayfa butonu
+        document.addEventListener('DOMContentLoaded', function() {
+            const homeBtn = document.querySelector('.home-btn');
+            if (homeBtn) {
+                homeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

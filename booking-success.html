@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervasyon Tamamlandı - LocalExp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <button class="gyg-nav-btn gyg-wishlist-btn" onclick="window.location.href='wishlist.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn" onclick="window.location.href='cart.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                        <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn" id="profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Booking Progress -->
+        <section class="booking-progress">
+            <div class="booking-container">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-number">✓</div>
+                        <span class="step-label">Bilgiler</span>
+                    </div>
+                    <div class="step-line completed"></div>
+                    <div class="step completed">
+                        <div class="step-number">✓</div>
+                        <span class="step-label">Ödeme</span>
+                    </div>
+                    <div class="step-line completed"></div>
+                    <div class="step completed">
+                        <div class="step-number">✓</div>
+                        <span class="step-label">Onay</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Success Content -->
+        <section class="success-section">
+            <div class="success-container">
+                <div class="success-icon">
+                    <div class="checkmark">✓</div>
+                </div>
+                
+                <h1>Rezervasyonunuz Tamamlandı!</h1>
+                <p class="success-message">
+                    Rezervasyonunuz başarıyla oluşturuldu. Biletiniz e-posta adresinize gönderildi.
+                </p>
+                
+                <!-- Booking Confirmation Card -->
+                <div class="booking-confirmation">
+                    <h2>Rezervasyon Detayları</h2>
+                    
+                    <div class="confirmation-grid">
+                        <div class="confirmation-section">
+                            <h3>Deneyim Bilgileri</h3>
+                            <div class="detail-row">
+                                <span class="label">Deneyim:</span>
+                                <span class="value" id="success-experience-name">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Tarih:</span>
+                                <span class="value" id="success-date">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Katılımcı Sayısı:</span>
+                                <span class="value" id="success-guests">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Rezervasyon No:</span>
+                                <span class="value booking-ref" id="success-booking-id">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3>Müşteri Bilgileri</h3>
+                            <div class="detail-row">
+                                <span class="label">Ad Soyad:</span>
+                                <span class="value" id="success-customer-name">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">E-posta:</span>
+                                <span class="value" id="success-customer-email">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Telefon:</span>
+                                <span class="value" id="success-customer-phone">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3>Ödeme Bilgileri</h3>
+                            <div class="detail-row">
+                                <span class="label">Toplam Tutar:</span>
+                                <span class="value price" id="success-total-price">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Ödeme Yöntemi:</span>
+                                <span class="value" id="success-payment-method">Kredi Kartı</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Ödeme Durumu:</span>
+                                <span class="value success-status">✓ Ödendi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="success-actions">
+                    <button class="btn-primary" onclick="downloadTicket()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Biletimi İndir
+                    </button>
+                    
+                    <button class="btn-secondary" onclick="shareBooking()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                        Paylaş
+                    </button>
+                    
+                    <button class="btn-outline" onclick="window.location.href='experiences.html'">
+                        Yeni Deneyim Keşfet
+                    </button>
+                </div>
+                
+                <!-- Important Information -->
+                <div class="important-info">
+                    <h3>📋 Önemli Bilgiler</h3>
+                    <ul>
+                        <li><strong>Biletiniz:</strong> E-posta adresinize PDF olarak gönderildi</li>
+                        <li><strong>Buluşma Noktası:</strong> Deneyim başlamadan 15 dakika önce belirtilen adreste olun</li>
+                        <li><strong>İletişim:</strong> Sorularınız için <span id="contact-phone">+90 555 123 45 67</span> numarasını arayabilirsiniz</li>
+                        <li><strong>İptal:</strong> Deneyim tarihinden 24 saat öncesine kadar ücretsiz iptal</li>
+                        <li><strong>Hava Durumu:</strong> Hava koşulları nedeniyle iptal durumunda tam iade</li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Support -->
+                <div class="customer-support">
+                    <h3>🎧 Müşteri Desteği</h3>
+                    <p>Herhangi bir sorunuz mu var? 7/24 müşteri destek ekibimiz size yardımcı olmaya hazır!</p>
+                    
+                    <div class="support-options">
+                        <a href="tel:+905551234567" class="support-option">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <div>
+                                <strong>Telefon</strong>
+                                <span>+90 555 123 45 67</span>
+                            </div>
+                        </a>
+                        
+                        <a href="mailto:destek@localexp.com" class="support-option">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <div>
+                                <strong>E-posta</strong>
+                                <span>destek@localexp.com</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#" class="support-option" onclick="openWhatsApp()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                            </svg>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <span>Anında destek</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Related Experiences -->
+                <div class="related-experiences">
+                    <h3>🌟 Size Önerebileceğimiz Diğer Deneyimler</h3>
+                    <div class="related-grid" id="related-experiences-grid">
+                        <!-- Dinamik olarak yüklenecek -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 LocalExp. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="api-client.js"></script>
+    <script src="booking-success.js"></script>
+    <script src="customer-auth.js"></script>
+</body>
+</html>

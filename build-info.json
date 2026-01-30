@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "buildDate": "2026-01-30T10:44:11.218Z",
+  "environment": "production",
+  "features": [
+    "Responsive Design",
+    "Multi-language Support",
+    "Booking System",
+    "Supplier Dashboard",
+    "Payment Integration",
+    "SEO Optimized"
+  ]
+}

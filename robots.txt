@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://localexp.com/sitemap.xml
+
+# Disallow test and development files
+Disallow: /test*
+Disallow: /*test*
+Disallow: /*.js$
+Disallow: /node_modules/
+Disallow: /.env
+Disallow: /package.json
+Disallow: /server.js
+
+# Allow important pages
+Allow: /index.html
+Allow: /experiences.html
+Allow: /experience-detail.html
+Allow: /booking-form.html
+Allow: /supplier.html
+Allow: /styles.css
+Allow: /Local.png
+Allow: /TR.png
+
+# Crawl delay
+Crawl-delay: 1

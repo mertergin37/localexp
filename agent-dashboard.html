@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tedarikçi Paneli - LocalExp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="Local.png" alt="LocalExp" class="logo-img">
+                </a>
+                <div class="nav-links">
+                    <span class="agent-welcome">Hoş geldiniz, <strong id="agent-name">Tedarikçi Adı</strong></span>
+                    <a href="#" id="logout-btn">Çıkış</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="dashboard-container">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span>☰</span>
+            </button>
+            
+            <!-- Sidebar Overlay -->
+            <div class="sidebar-overlay" id="sidebar-overlay"></div>
+            
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar" id="dashboard-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Genel Bakış</span>
+                    </a>
+                    <a href="#products" class="nav-item" data-section="products">
+                        <span class="nav-icon">🎯</span>
+                        <span>Ürünlerim</span>
+                    </a>
+                    <a href="#add-product" class="nav-item" data-section="add-product">
+                        <span class="nav-icon">➕</span>
+                        <span>Ürün Ekle</span>
+                    </a>
+                    <a href="#bookings" class="nav-item" data-section="bookings">
+                        <span class="nav-icon">📅</span>
+                        <span>Rezervasyonlar</span>
+                    </a>
+                    <a href="#earnings" class="nav-item" data-section="earnings">
+                        <span class="nav-icon">💰</span>
+                        <span>Kazançlar</span>
+                    </a>
+                    <a href="#profile" class="nav-item" data-section="profile">
+                        <span class="nav-icon">👤</span>
+                        <span>Profil</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Genel Bakış -->
+                <section id="dashboard-section" class="dashboard-section active">
+                    <div class="section-header">
+                        <h1>Genel Bakış</h1>
+                        <p>Tedarikçi performansınızın özeti</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-content">
+                                <h3>Aktif Ürünler</h3>
+                                <div class="stat-number">12</div>
+                                <div class="stat-change positive">+2 bu ay</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-content">
+                                <h3>Bu Ay Rezervasyon</h3>
+                                <div class="stat-number">48</div>
+                                <div class="stat-change positive">+15%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-content">
+                                <h3>Bu Ay Kazanç</h3>
+                                <div class="stat-number">₺18,450</div>
+                                <div class="stat-change positive">+22%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <h3>Ortalama Puan</h3>
+                                <div class="stat-number">4.8</div>
+                                <div class="stat-change neutral">156 yorum</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Son Rezervasyonlar</h3>
+                            <div class="recent-bookings">
+                                <div class="booking-item">
+                                    <div class="booking-info">
+                                        <strong>Kapadokya Balon Turu</strong>
+                                        <span>Mehmet K. - 2 kişi</span>
+                                    </div>
+                                    <div class="booking-status confirmed">Onaylandı</div>
+                                </div>
+                                <div class="booking-item">
+                                    <div class="booking-info">
+                                        <strong>İstanbul Lezzet Turu</strong>
+                                        <span>Ayşe M. - 4 kişi</span>
+                                    </div>
+                                    <div class="booking-status pending">Bekliyor</div>
+                                </div>
+                                <div class="booking-item">
+                                    <div class="booking-info">
+                                        <strong>Antalya Tekne Turu</strong>
+                                        <span>Can T. - 6 kişi</span>
+                                    </div>
+                                    <div class="booking-status confirmed">Onaylandı</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>En Popüler Ürünler</h3>
+                            <div class="popular-products">
+                                <div class="product-item">
+                                    <span class="product-name">Kapadokya Balon Turu</span>
+                                    <span class="product-bookings">24 rezervasyon</span>
+                                </div>
+                                <div class="product-item">
+                                    <span class="product-name">İstanbul Tarihi Tur</span>
+                                    <span class="product-bookings">18 rezervasyon</span>
+                                </div>
+                                <div class="product-item">
+                                    <span class="product-name">Antalya Tekne Turu</span>
+                                    <span class="product-bookings">15 rezervasyon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ürün Ekleme -->
+                <section id="add-product-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1>Yeni Ürün Ekle</h1>
+                        <p>Platformda satışa sunmak istediğiniz tur ürününü ekleyin</p>
+                    </div>
+
+                    <form id="add-product-form" class="product-form" data-validate>
+                        <div class="form-section">
+                            <h3>Temel Bilgiler</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-title">Ürün Başlığı *</label>
+                                    <input type="text" id="product-title" name="title" required data-validate="required|minLength:5"
+                                           placeholder="Örn: Kapadokya Balon Turu">
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-category">Kategori *</label>
+                                    <select id="product-category" name="category" required>
+                                        <option value="">Kategori Seçin</option>
+                                        <option value="macera">Macera Turları</option>
+                                        <option value="kultur">Kültür Turları</option>
+                                        <option value="yemek">Yemek Deneyimleri</option>
+                                        <option value="doga">Doğa Turları</option>
+                                        <option value="luxury">Lüks Deneyimler</option>
+                                        <option value="family">Aile Turları</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-city">Şehir *</label>
+                                    <select id="product-city" name="city" required>
+                                        <option value="">Şehir Seçin</option>
+                                        <option value="kapadokya">Kapadokya</option>
+                                        <option value="istanbul">İstanbul</option>
+                                        <option value="antalya">Antalya</option>
+                                        <option value="bodrum">Bodrum</option>
+                                        <option value="fethiye">Fethiye</option>
+                                        <option value="kas">Kaş</option>
+                                        <option value="trabzon">Trabzon</option>
+                                        <option value="pamukkale">Pamukkale</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-duration">Süre *</label>
+                                    <input type="text" id="product-duration" name="duration" required 
+                                           placeholder="Örn: 3 saat, Tam gün">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="product-description">Açıklama *</label>
+                                <textarea id="product-description" name="description" rows="4" required
+                                          placeholder="Ürününüzün detaylı açıklamasını yazın..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Fiyat ve Kapasite</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-price">Kişi Başı Fiyat (₺) *</label>
+                                    <input type="number" id="product-price" name="price" required min="0" step="0.01" data-validate="required|numeric">
+                                    <small>Platform komisyonu: %15 (Sizin kazancınız: %85)</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-capacity">Maksimum Kapasite *</label>
+                                    <input type="number" id="product-capacity" name="capacity" required min="1">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-quota">Toplam Kontejyan *</label>
+                                    <input type="number" id="product-quota" name="quota" required min="1" 
+                                           placeholder="Örn: 100 (toplam satılabilir kişi sayısı)">
+                                    <small>Bu tur için toplam kaç kişilik satış yapabilirsiniz?</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-min-booking">Minimum Rezervasyon *</label>
+                                    <input type="number" id="product-min-booking" name="minBooking" required min="1" value="1">
+                                    <small>Tek seferde minimum kaç kişi rezervasyon yapılabilir?</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Tur Programı ve Detaylar</h3>
+                            <div class="form-group">
+                                <label for="tour-program">Tur Programı *</label>
+                                <textarea id="tour-program" name="tourProgram" rows="6" required
+                                          placeholder="Örn: 
+09:00 - Otel karşılama
+10:00 - Balon sahası varış
+10:30 - Güvenlik brifingi
+11:00 - Balon uçuşu (1 saat)
+12:00 - Şampanya ikramı ve sertifika töreni
+12:30 - Otel dönüş"></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="included-services">Dahil Olan Hizmetler *</label>
+                                    <textarea id="included-services" name="includedServices" rows="4" required
+                                              placeholder="Örn: Otel transfer, profesyonel pilot, güvenlik ekipmanları, şampanya ikramı, uçuş sertifikası"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="excluded-services">Dahil Olmayan Hizmetler</label>
+                                    <textarea id="excluded-services" name="excludedServices" rows="4"
+                                              placeholder="Örn: Kişisel harcamalar, bahşişler, ek yemek ve içecekler"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cancellation-policy">İptal Politikası *</label>
+                                    <select id="cancellation-policy" name="cancellationPolicy" required>
+                                        <option value="">Seçin</option>
+                                        <option value="flexible">Esnek (24 saat öncesine kadar ücretsiz)</option>
+                                        <option value="moderate">Orta (48 saat öncesine kadar ücretsiz)</option>
+                                        <option value="strict">Katı (72 saat öncesine kadar %50 ücret)</option>
+                                        <option value="no-refund">İade yok</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weather-policy">Hava Durumu Politikası *</label>
+                                    <select id="weather-policy" name="weatherPolicy" required>
+                                        <option value="">Seçin</option>
+                                        <option value="reschedule">Erteleme (başka tarihe geçiş)</option>
+                                        <option value="refund">Tam iade</option>
+                                        <option value="alternative">Alternatif aktivite</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Güvenlik ve Kısıtlamalar</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age-restriction">Yaş Kısıtlaması</label>
+                                    <input type="text" id="age-restriction" name="ageRestriction" 
+                                           placeholder="Örn: 6-65 yaş arası, 18+ yaş">
+                                </div>
+                                <div class="form-group">
+                                    <label for="health-restrictions">Sağlık Kısıtlamaları</label>
+                                    <input type="text" id="health-restrictions" name="healthRestrictions" 
+                                           placeholder="Örn: Kalp rahatsızlığı, hamilelik">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="safety-equipment">Güvenlik Ekipmanları *</label>
+                                <textarea id="safety-equipment" name="safetyEquipment" rows="3" required
+                                          placeholder="Örn: Sertifikalı balonlar, deneyimli pilotlar, acil durum ekipmanları, sigorta kapsamı"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="requirements">Katılımcı Gereksinimleri</label>
+                                <textarea id="requirements" name="requirements" rows="3"
+                                          placeholder="Örn: Rahat kıyafet, spor ayakkabı, güneş kremi, su şişesi"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Öne Çıkanlar</h3>
+                            <div id="highlights-container">
+                                <div class="highlight-item">
+                                    <input type="text" name="highlights[]" placeholder="Örn: Profesyonel rehber eşliği">
+                                    <button type="button" class="remove-highlight">×</button>
+                                </div>
+                            </div>
+                            <button type="button" id="add-highlight" class="add-button">+ Öne Çıkan Ekle</button>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>İletişim ve Acil Durum</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-phone">İletişim Telefonu *</label>
+                                    <input type="tel" id="contact-phone" name="contactPhone" required data-validate="required|phone" data-format="phone" placeholder="0555 123 45 67">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emergency-phone">Acil Durum Telefonu</label>
+                                    <input type="tel" id="emergency-phone" name="emergencyPhone">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-email">İletişim E-posta</label>
+                                    <input type="email" id="contact-email" name="contactEmail">
+                                </div>
+                                <div class="form-group">
+                                    <label for="whatsapp-number">WhatsApp Numarası</label>
+                                    <input type="tel" id="whatsapp-number" name="whatsappNumber">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary">Taslak Kaydet</button>
+                            <button type="submit" class="cta-button">Ürünü Yayınla</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Diğer bölümler placeholder olarak -->
+                <section id="products-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1>Ürünlerim</h1>
+                        <p>Yayınladığınız tur ürünlerini yönetin</p>
+                    </div>
+                    
+                    <div class="products-grid" id="products-grid">
+                        <!-- Ürünler buraya yüklenecek -->
+                    </div>
+                </section>
+
+                <section id="bookings-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1>Rezervasyon Takibi</h1>
+                        <p>Onaylanan rezervasyonları takip edin ve yönetin</p>
+                    </div>
+
+                    <div class="bookings-filters">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-status="all">Tümü</button>
+                            <button class="filter-tab" data-status="confirmed">Onaylanan</button>
+                            <button class="filter-tab" data-status="completed">Tamamlanan</button>
+                            <button class="filter-tab" data-status="cancelled">İptal Edilen</button>
+                        </div>
+                    </div>
+
+                    <div class="bookings-list" id="bookings-list">
+                        <!-- Rezervasyonlar buraya yüklenecek -->
+                    </div>
+                </section>
+
+                <section id="earnings-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1>Kazançlar</h1>
+                        <p>Gelir raporlarınızı görüntüleyin</p>
+                    </div>
+                    <div class="coming-soon">
+                        <h3>Yakında...</h3>
+                        <p>Kazanç raporları paneli geliştiriliyor</p>
+                    </div>
+                </section>
+
+                <section id="profile-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1>Profil Ayarları</h1>
+                        <p>Tedarikçi bilgilerinizi güncelleyin</p>
+                    </div>
+                    <div class="coming-soon">
+                        <h3>Yakında...</h3>
+                        <p>Profil yönetimi paneli geliştiriliyor</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </main>
+
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="agent-dashboard.js"></script>
+</body>
+</html>

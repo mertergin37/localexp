@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tedarikçi Başvurusu - LocalExp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="Local.png" alt="LocalExp" class="logo-img">
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Ana Sayfa</a>
+                    <a href="experiences.html">Deneyimler</a>
+                    <a href="agent-login.html">Tedarikçi Girişi</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-card large">
+                        <div class="auth-header">
+                            <h1>Tedarikçi Başvurusu</h1>
+                            <p>Platformumuza katılın ve tur ürünlerinizi satmaya başlayın</p>
+                        </div>
+
+                        <form id="agent-register-form" class="auth-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="company-name">Şirket Adı *</label>
+                                    <input type="text" id="company-name" name="companyName" required data-validate="required|minLength:2" placeholder="Şirket adınızı girin">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tax-number">Vergi Numarası *</label>
+                                    <input type="text" id="tax-number" name="taxNumber" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-name">Yetkili Kişi *</label>
+                                    <input type="text" id="contact-name" name="contactName" required data-validate="required|minLength:2" placeholder="Yetkili kişi adı">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Telefon *</label>
+                                    <input type="tel" id="phone" name="phone" required data-validate="required|phone" data-format="phone" placeholder="0555 123 45 67">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">E-posta Adresi *</label>
+                                <input type="email" id="email" name="email" required data-validate="required|email" placeholder="ornek@sirket.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Şirket Adresi *</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">Şehir *</label>
+                                    <select id="city" name="city" required>
+                                        <option value="">Şehir Seçin</option>
+                                        <option value="istanbul">İstanbul</option>
+                                        <option value="ankara">Ankara</option>
+                                        <option value="izmir">İzmir</option>
+                                        <option value="antalya">Antalya</option>
+                                        <option value="bursa">Bursa</option>
+                                        <option value="adana">Adana</option>
+                                        <option value="gaziantep">Gaziantep</option>
+                                        <option value="konya">Konya</option>
+                                        <option value="other">Diğer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="experience-years">Deneyim (Yıl) *</label>
+                                    <select id="experience-years" name="experienceYears" required>
+                                        <option value="">Seçin</option>
+                                        <option value="1-2">1-2 yıl</option>
+                                        <option value="3-5">3-5 yıl</option>
+                                        <option value="6-10">6-10 yıl</option>
+                                        <option value="10+">10+ yıl</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="specialties">Uzmanlık Alanları *</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialties" value="adventure">
+                                        <span>Macera Turları</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialties" value="culture">
+                                        <span>Kültür Turları</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialties" value="food">
+                                        <span>Yemek Deneyimleri</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialties" value="nature">
+                                        <span>Doğa Turları</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialties" value="luxury">
+                                        <span>Lüks Deneyimler</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialties" value="family">
+                                        <span>Aile Turları</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="password">Şifre *</label>
+                                    <input type="password" id="password" name="password" required data-validate="required|minLength:6" placeholder="En az 6 karakter">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-password">Şifre Tekrar *</label>
+                                    <input type="password" id="confirm-password" name="confirmPassword" required data-validate="required|minLength:6" placeholder="Şifrenizi tekrar girin">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <span><a href="#" target="_blank">Tedarikçi Sözleşmesi</a>'ni okudum ve kabul ediyorum</span>
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="marketing" name="marketing">
+                                    <span>Pazarlama e-postalarını almak istiyorum</span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="cta-button large">Başvuru Gönder</button>
+                        </form>
+
+                        <div class="auth-footer">
+                            <p>Zaten tedarikçi misiniz? <a href="agent-login.html">Giriş yapın</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="agent-auth.js"></script>
+</body>
+</html>

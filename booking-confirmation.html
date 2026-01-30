@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme - LocalExp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <!-- Dil seçeneği sadece ana sayfada -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Booking Progress -->
+        <section class="booking-progress">
+            <div class="booking-container">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-number">✓</div>
+                        <span class="step-label">Bilgiler</span>
+                    </div>
+                    <div class="step-line completed"></div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Ödeme</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span class="step-label">Onay</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Content -->
+        <section class="payment-section">
+            <div class="booking-container">
+                <div class="booking-grid">
+                    <!-- Left Column - Payment Form -->
+                    <div class="booking-left">
+                        <h1 class="booking-title">Ödeme Bilgileri</h1>
+                        
+                        <!-- Customer Summary -->
+                        <div class="customer-summary">
+                            <h3>Rezervasyon Sahibi</h3>
+                            <div class="customer-info">
+                                <p><strong id="customer-name">-</strong></p>
+                                <p id="customer-email">-</p>
+                                <p id="customer-phone">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="payment-methods">
+                            <h3>Ödeme Yöntemi Seçin</h3>
+                            <div class="payment-options">
+                                <label class="payment-option active">
+                                    <input type="radio" name="paymentMethod" value="card" checked>
+                                    <div class="option-content">
+                                        <div class="option-icon">💳</div>
+                                        <div class="option-text">
+                                            <strong>Kredi/Banka Kartı</strong>
+                                            <span>Visa, Mastercard, American Express</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="installment">
+                                    <div class="option-content">
+                                        <div class="option-icon">📊</div>
+                                        <div class="option-text">
+                                            <strong>Taksitli Ödeme</strong>
+                                            <span>2-12 aya kadar taksit imkanı</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Card Payment Form -->
+                        <form class="payment-form" id="payment-form" data-validate>
+                            <div class="form-section">
+                                <h3>Kart Bilgileri</h3>
+                                
+                                <div class="form-group">
+                                    <label for="cardNumber">Kart Numarası *</label>
+                                    <div class="card-input-wrapper">
+                                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required maxlength="19" data-validate="required|creditCard" data-format="creditCard">
+                                        <div class="card-icons">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAzMiAyMCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iIzAwNTFBNSIvPjx0ZXh0IHg9IjUiIHk9IjE0IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI4Ij5WSVNBPC90ZXh0Pjwvc3ZnPg==" alt="Visa" class="card-icon">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAzMiAyMCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI0VCMDAxQiIvPjx0ZXh0IHg9IjMiIHk9IjE0IiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSI2Ij5NQVNURVJDQVJEPC90ZXh0Pjwvc3ZnPg==" alt="Mastercard" class="card-icon">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiryDate">Son Kullanma Tarihi *</label>
+                                        <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required maxlength="5" data-validate="required|expiryDate" data-format="expiryDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV *</label>
+                                        <input type="text" id="cvv" name="cvv" placeholder="123" required maxlength="4" data-validate="required|cvv" data-format="cvv">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cardName">Kart Üzerindeki İsim *</label>
+                                    <input type="text" id="cardName" name="cardName" placeholder="Ad Soyad" required data-validate="required|minLength:3">
+                                </div>
+                            </div>
+
+                            <!-- Installment Options (hidden by default) -->
+                            <div class="installment-section" id="installment-section" style="display: none;">
+                                <h3>Taksit Seçenekleri</h3>
+                                <div class="installment-options">
+                                    <label class="installment-option">
+                                        <input type="radio" name="installments" value="1" checked>
+                                        <div class="installment-info">
+                                            <span class="installment-count">Tek Çekim</span>
+                                            <span class="installment-amount" id="installment-1">₺<span id="total-amount">2.450</span></span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="installment-option">
+                                        <input type="radio" name="installments" value="3">
+                                        <div class="installment-info">
+                                            <span class="installment-count">3 Taksit</span>
+                                            <span class="installment-amount" id="installment-3">₺817 x 3</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="installment-option">
+                                        <input type="radio" name="installments" value="6">
+                                        <div class="installment-info">
+                                            <span class="installment-count">6 Taksit</span>
+                                            <span class="installment-amount" id="installment-6">₺408 x 6</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="installment-option">
+                                        <input type="radio" name="installments" value="12">
+                                        <div class="installment-info">
+                                            <span class="installment-count">12 Taksit</span>
+                                            <span class="installment-amount" id="installment-12">₺204 x 12</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Security Info -->
+                            <div class="security-info">
+                                <div class="security-item">
+                                    <span class="security-icon">🔒</span>
+                                    <span>256-bit SSL şifreleme ile güvenli ödeme</span>
+                                </div>
+                                <div class="security-item">
+                                    <span class="security-icon">🛡️</span>
+                                    <span>3D Secure doğrulama</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="pay-now-btn" id="pay-now-btn">
+                                <span class="btn-icon">🔒</span>
+                                <span class="btn-text">Güvenli Ödeme Yap - ₺<span id="final-amount">2.450</span></span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column - Order Summary -->
+                    <div class="booking-right">
+                        <div class="booking-summary">
+                            <h3 class="summary-title">Sipariş Özeti</h3>
+                            
+                            <div class="experience-summary">
+                                <div class="experience-image">
+                                    <span class="summary-emoji">🎈</span>
+                                </div>
+                                <div class="experience-info">
+                                    <h4 id="summary-experience-name">Kapadokya Sıcak Hava Balonu Turu</h4>
+                                    <div class="experience-rating">
+                                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                                        <span class="rating-text">4.8 (245 yorum)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Tarih:</span>
+                                    <span class="detail-value" id="summary-date">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Kişi Sayısı:</span>
+                                    <span class="detail-value" id="summary-guests">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Rezervasyon ID:</span>
+                                    <span class="detail-value" id="summary-booking-id">-</span>
+                                </div>
+                            </div>
+
+                            <div class="price-breakdown">
+                                <div class="price-row">
+                                    <span class="price-label">Birim Fiyat:</span>
+                                    <span class="price-value">₺<span id="unit-price">2.450</span></span>
+                                </div>
+                                <div class="price-row">
+                                    <span class="price-label">Kişi Sayısı:</span>
+                                    <span class="price-value">×<span id="guest-count">1</span></span>
+                                </div>
+                                <div class="price-row subtotal">
+                                    <span class="price-label">Ara Toplam:</span>
+                                    <span class="price-value">₺<span id="subtotal">2.450</span></span>
+                                </div>
+                                <div class="price-row total">
+                                    <span class="price-label">Toplam:</span>
+                                    <span class="price-value">₺<span id="total-price">2.450</span></span>
+                                </div>
+                            </div>
+
+                            <div class="refund-policy">
+                                <h4>İade Politikası</h4>
+                                <ul>
+                                    <li>24 saat öncesine kadar ücretsiz iptal</li>
+                                    <li>Hava koşulları nedeniyle iptal durumunda tam iade</li>
+                                    <li>İade işlemleri 3-5 iş günü içinde</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gyg-footer">
+        <div class="gyg-footer-container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="payment-system.js"></script>
+    <script src="customer-auth.js"></script>
+</body>
+</html>

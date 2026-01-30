@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tedarikçi Girişi - LocalExp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="Local.png" alt="LocalExp" class="logo-img">
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Ana Sayfa</a>
+                    <a href="experiences.html">Deneyimler</a>
+                    <a href="agent-register.html">Tedarikçi Ol</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h1>Tedarikçi Girişi</h1>
+                            <p>Tur ürünlerinizi yönetin ve satışlarınızı takip edin</p>
+                        </div>
+
+                        <form id="agent-login-form" class="auth-form" data-validate>
+                            <div class="form-group">
+                                <label for="email">E-posta Adresi</label>
+                                <input type="email" id="email" name="email" required data-validate="required|email" placeholder="ornek@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Şifre</label>
+                                <input type="password" id="password" name="password" required data-validate="required|minLength:6" placeholder="En az 6 karakter">
+                            </div>
+
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="remember">
+                                    <span>Beni hatırla</span>
+                                </label>
+                                <a href="#" class="forgot-password">Şifremi unuttum</a>
+                            </div>
+
+                            <button type="submit" class="cta-button large">Giriş Yap</button>
+                        </form>
+
+                        <div class="auth-footer">
+                            <p>Henüz tedarikçi değil misiniz? <a href="agent-register.html">Hemen başvurun</a></p>
+                        </div>
+
+                        <div class="benefits-section">
+                            <h3>Tedarikçi Avantajları</h3>
+                            <div class="benefits-grid">
+                                <div class="benefit-item">
+                                    <span class="benefit-icon">💰</span>
+                                    <div>
+                                        <strong>%85 Kazanç</strong>
+                                        <p>Her satıştan %85 kazanç elde edin</p>
+                                    </div>
+                                </div>
+                                <div class="benefit-item">
+                                    <span class="benefit-icon">📊</span>
+                                    <div>
+                                        <strong>Detaylı Raporlar</strong>
+                                        <p>Satış ve kazanç raporlarınızı takip edin</p>
+                                    </div>
+                                </div>
+                                <div class="benefit-item">
+                                    <span class="benefit-icon">🚀</span>
+                                    <div>
+                                        <strong>Kolay Yönetim</strong>
+                                        <p>Ürünlerinizi kolayca ekleyin ve güncelleyin</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="demo-info" style="margin-top: 2rem; padding: 1rem; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+                                <h4 style="color: #1976d2; margin-bottom: 1rem;">Demo Giriş Bilgileri</h4>
+                                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;"><strong>E-posta:</strong> demo@localexp.com</p>
+                                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;"><strong>Şifre:</strong> herhangi bir şifre</p>
+                                <p style="margin: 0; font-size: 0.8rem; color: #666;">Demo amaçlı herhangi bir e-posta ve şifre kullanabilirsiniz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="agent-auth.js"></script>
+</body>
+</html>

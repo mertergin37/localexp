@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstek Listesi - LocalExp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <a href="supplier.html" class="gyg-nav-btn supplier-btn" style="text-decoration: none;">
+                        <span class="gyg-nav-text">Tedarikçi olun</span>
+                    </a>
+                    <button class="gyg-nav-btn gyg-wishlist-btn active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn" onclick="window.location.href='cart.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                        <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn" id="profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="wishlist-container">
+            <!-- Wishlist Header -->
+            <div class="wishlist-header">
+                <h1 class="wishlist-title">İstek Listesi</h1>
+                <p class="wishlist-subtitle">
+                    Beğendiğiniz deneyimleri kaydedin ve daha sonra rezervasyon yapın
+                </p>
+            </div>
+
+            <!-- Login Required State -->
+            <div id="login-required" class="login-required" style="display: none;">
+                <div class="login-required-content">
+                    <div class="login-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h2>İstek listenizi görmek için giriş yapın</h2>
+                    <p>Giriş yaptıktan sonra beğendiğiniz deneyimleri kaydedebilir ve daha sonra rezervasyon yapabilirsiniz.</p>
+                    <button class="cta-button" onclick="openLoginModal()">
+                        Giriş Yap veya Kaydol
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty Wishlist State -->
+            <div id="empty-wishlist" class="empty-wishlist" style="display: none;">
+                <div class="empty-content">
+                    <div class="empty-icon">
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <h2>İstek listeniz henüz boş</h2>
+                    <p>Beğendiğiniz deneyimleri kalp simgesine tıklayarak buraya ekleyebilirsiniz.</p>
+                    <button class="cta-button" onclick="window.location.href='experiences.html'">
+                        Deneyimleri Keşfet
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wishlist Content -->
+            <div id="wishlist-content" class="wishlist-content" style="display: none;">
+                <!-- Wishlist Actions -->
+                <div class="wishlist-actions">
+                    <div class="wishlist-count">
+                        <span id="wishlist-count-text">0 deneyim</span>
+                    </div>
+                    <div class="wishlist-controls">
+                        <button class="btn-outline" onclick="clearWishlist()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3,6 5,6 21,6"/>
+                                <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"/>
+                            </svg>
+                            Tümünü Temizle
+                        </button>
+                        <button class="btn-secondary" onclick="shareWishlist()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"/>
+                                <circle cx="6" cy="12" r="3"/>
+                                <circle cx="18" cy="19" r="3"/>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                            </svg>
+                            Paylaş
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wishlist Grid -->
+                <div class="wishlist-grid" id="wishlist-grid">
+                    <!-- Dinamik olarak yüklenecek -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 LocalExp. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- Login Modal (from index.html) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content modern-login">
+            <div class="modal-header modern-header">
+                <button class="close modern-close" onclick="closeLoginModal()">×</button>
+            </div>
+            <div class="modal-body modern-body">
+                <div class="login-header">
+                    <h2>Oturum açın veya kaydolun</h2>
+                    <p class="login-subtitle">LocalExp hesabınızla daha kolay rezervasyon yapın ve biletlerinize herhangi bir cihazdan erişin.</p>
+                </div>
+                
+                <div class="login-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span>Bana e-posta ile indirimleri ve diğer teklifleri gönderin. Ayarlarınızdan dilediğiniz zaman devre dışı bırakabilirsiniz</span>
+                    </div>
+                </div>
+                
+                <div class="social-login">
+                    <button class="social-btn google-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Google
+                    </button>
+                    
+                    <button class="social-btn apple-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                        Apple
+                    </button>
+                    
+                    <button class="social-btn facebook-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Facebook
+                    </button>
+                </div>
+                
+                <div class="email-form">
+                    <form id="modernLoginForm">
+                        <div class="form-group modern-form-group">
+                            <input type="email" id="modernEmail" placeholder="E-posta adresi" required>
+                        </div>
+                        <button type="submit" class="continue-btn">E-posta ile devam et</button>
+                    </form>
+                </div>
+                
+                <div class="terms-text">
+                    Bir hesap oluşturarak <a href="#" class="terms-link">Hüküm ve Koşullarımızı</a> kabul etmiş olursunuz. <a href="#" class="terms-link">Gizlilik Politikası</a> inceleyin.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="api-client.js"></script>
+    <script src="customer-auth.js"></script>
+    <script>
+        // Wishlist Page Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeWishlist();
+            setupSupplierButton();
+        });
+
+        // Initialize wishlist page
+        function initializeWishlist() {
+            const currentUser = api.getCurrentUser();
+            
+            if (!currentUser) {
+                showLoginRequired();
+            } else {
+                loadWishlist();
+            }
+        }
+
+        // Show login required state
+        function showLoginRequired() {
+            document.getElementById('login-required').style.display = 'block';
+            document.getElementById('empty-wishlist').style.display = 'none';
+            document.getElementById('wishlist-content').style.display = 'none';
+        }
+
+        // Load wishlist
+        function loadWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            
+            document.getElementById('login-required').style.display = 'none';
+            
+            if (wishlist.length === 0) {
+                showEmptyWishlist();
+            } else {
+                showWishlistContent(wishlist);
+            }
+        }
+
+        // Show empty wishlist state
+        function showEmptyWishlist() {
+            document.getElementById('empty-wishlist').style.display = 'block';
+            document.getElementById('wishlist-content').style.display = 'none';
+        }
+
+        // Show wishlist content
+        function showWishlistContent(wishlist) {
+            document.getElementById('empty-wishlist').style.display = 'none';
+            document.getElementById('wishlist-content').style.display = 'block';
+            
+            // Update count
+            const countText = wishlist.length === 1 ? '1 deneyim' : `${wishlist.length} deneyim`;
+            document.getElementById('wishlist-count-text').textContent = countText;
+            
+            // Render wishlist items
+            renderWishlistItems(wishlist);
+        }
+
+        // Render wishlist items
+        function renderWishlistItems(wishlist) {
+            const grid = document.getElementById('wishlist-grid');
+            grid.innerHTML = '';
+            
+            wishlist.forEach(item => {
+                const card = createWishlistCard(item);
+                grid.appendChild(card);
+            });
+        }
+
+        // Create wishlist card
+        function createWishlistCard(experience) {
+            const card = document.createElement('div');
+            card.className = 'wishlist-card';
+            
+            card.innerHTML = `
+                <div class="wishlist-card-image">
+                    <div class="placeholder-image">🎯</div>
+                    <button class="remove-btn" onclick="removeFromWishlist(${experience.id})" title="İstek listesinden çıkar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="wishlist-card-content">
+                    <h3 class="card-title">${experience.title}</h3>
+                    <p class="card-location">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        ${experience.location}
+                    </p>
+                    <div class="card-rating">
+                        <span class="stars">${'⭐'.repeat(Math.floor(experience.rating || 4.5))}</span>
+                        <span class="rating-text">${experience.rating || 4.5} (${experience.review_count || 0})</span>
+                    </div>
+                    <div class="card-price">
+                        <span class="price-amount">₺${experience.price.toLocaleString('tr-TR')}</span>
+                        <span class="price-per">kişi başı</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-outline" onclick="viewExperience(${experience.id})">
+                            Detayları Gör
+                        </button>
+                        <button class="btn-primary" onclick="bookExperience(${experience.id})">
+                            Rezervasyon Yap
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Remove from wishlist
+        function removeFromWishlist(experienceId) {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            const filtered = wishlist.filter(item => item.id !== experienceId);
+            
+            localStorage.setItem('wishlist', JSON.stringify(filtered));
+            
+            showNotification('Deneyim istek listesinden çıkarıldı', 'success');
+            
+            // Reload wishlist
+            loadWishlist();
+        }
+
+        // Clear wishlist
+        function clearWishlist() {
+            if (confirm('İstek listenizdeki tüm deneyimleri silmek istediğinizden emin misiniz?')) {
+                localStorage.removeItem('wishlist');
+                showNotification('İstek listesi temizlendi', 'success');
+                loadWishlist();
+            }
+        }
+
+        // Share wishlist
+        function shareWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            
+            if (wishlist.length === 0) {
+                showNotification('Paylaşılacak deneyim bulunamadı', 'error');
+                return;
+            }
+            
+            const shareText = `LocalExp İstek Listem 💝\n\n${wishlist.map(item => `• ${item.title} - ${item.location}`).join('\n')}\n\nLocalExp'te harika deneyimler keşfedin: ${window.location.origin}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'LocalExp İstek Listem',
+                    text: shareText,
+                    url: window.location.origin
+                }).then(() => {
+                    showNotification('İstek listesi paylaşıldı!', 'success');
+                }).catch(error => {
+                    console.error('Share error:', error);
+                    copyToClipboard(shareText);
+                });
+            } else {
+                copyToClipboard(shareText);
+            }
+        }
+
+        // View experience
+        function viewExperience(experienceId) {
+            window.location.href = `experience-detail.html?id=${experienceId}`;
+        }
+
+        // Book experience
+        function bookExperience(experienceId) {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            const experience = wishlist.find(item => item.id === experienceId);
+            
+            if (!experience) {
+                showNotification('Deneyim bulunamadı', 'error');
+                return;
+            }
+            
+            // Create booking data
+            const bookingData = {
+                experienceId: experience.id,
+                experienceName: experience.title,
+                price: experience.price,
+                bookingId: generateBookingId()
+            };
+            
+            localStorage.setItem('currentBooking', JSON.stringify(bookingData));
+            window.location.href = 'booking-form.html';
+        }
+
+        // Open login modal
+        function openLoginModal() {
+            const modal = document.getElementById('loginModal');
+            if (modal) {
+                modal.classList.add('show');
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close login modal
+        function closeLoginModal() {
+            const modal = document.getElementById('loginModal');
+            if (modal) {
+                modal.classList.remove('show');
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Setup supplier button
+        function setupSupplierButton() {
+            const supplierBtn = document.querySelector('.supplier-btn');
+            if (supplierBtn) {
+                supplierBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = 'supplier.html';
+                });
+            }
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('İstek listesi panoya kopyalandı!', 'success');
+                }).catch(() => {
+                    fallbackCopyToClipboard(text);
+                });
+            } else {
+                fallbackCopyToClipboard(text);
+            }
+        }
+
+        // Fallback copy to clipboard
+        function fallbackCopyToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showNotification('İstek listesi panoya kopyalandı!', 'success');
+            } catch (err) {
+                showNotification('Kopyalama başarısız', 'error');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Utility functions
+        function generateBookingId() {
+            return 'LXP' + Date.now().toString().slice(-6);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

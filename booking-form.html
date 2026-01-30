@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervasyon Formu - LocalExp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <button class="gyg-nav-btn gyg-wishlist-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Booking Progress -->
+        <section class="booking-progress">
+            <div class="booking-container">
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span class="step-label">Bilgiler</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Ödeme</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span class="step-label">Onay</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Content -->
+        <section class="booking-form-section">
+            <div class="booking-container">
+                <div class="booking-grid">
+                    <!-- Left Column - Form -->
+                    <div class="booking-left">
+                        <h1 class="booking-title">Rezervasyon Bilgileri</h1>
+                        
+                        <form class="customer-form" id="customer-form" data-validate>
+                            <!-- Contact Information -->
+                            <div class="form-section">
+                                <h2 class="section-title">İletişim Bilgileri</h2>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">Ad *</label>
+                                        <input type="text" id="firstName" name="firstName" required data-validate="required|minLength:2" data-format="name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Soyad *</label>
+                                        <input type="text" id="lastName" name="lastName" required data-validate="required|minLength:2" data-format="name">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">E-posta *</label>
+                                        <input type="email" id="email" name="email" required data-validate="required|email">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Telefon *</label>
+                                        <input type="tel" id="phone" name="phone" required data-validate="required|phone" data-format="phone" placeholder="0555 123 45 67">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Participants -->
+                            <div class="form-section" id="participants-section">
+                                <h2 class="section-title">Katılımcı Bilgileri</h2>
+                                <div id="participants-list">
+                                    <!-- Participants will be added dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Special Requests -->
+                            <div class="form-section">
+                                <h2 class="section-title">Özel İstekler</h2>
+                                <div class="form-group">
+                                    <label for="specialRequests">Özel istekleriniz varsa belirtiniz</label>
+                                    <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Diyet kısıtlamaları, erişilebilirlik ihtiyaçları vb."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="form-section">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <label for="terms">
+                                        <a href="#" class="terms-link">Kullanım şartları</a> ve <a href="#" class="privacy-link">gizlilik politikası</a>nı okudum ve kabul ediyorum *
+                                    </label>
+                                </div>
+                                
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <label for="newsletter">
+                                        E-posta ile özel teklifler ve güncellemeler almak istiyorum
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="continue-btn">Ödemeye Geç</button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column - Booking Summary -->
+                    <div class="booking-right">
+                        <div class="booking-summary">
+                            <h3 class="summary-title">Rezervasyon Özeti</h3>
+                            
+                            <div class="experience-summary">
+                                <div class="experience-image">
+                                    <span class="summary-emoji">🎈</span>
+                                </div>
+                                <div class="experience-info">
+                                    <h4 id="summary-experience-name">Kapadokya Sıcak Hava Balonu Turu</h4>
+                                    <div class="experience-rating">
+                                        <span class="stars">⭐⭐⭐⭐⭐</span>
+                                        <span class="rating-text">4.8 (245 yorum)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Tarih:</span>
+                                    <span class="detail-value" id="summary-date">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Kişi Sayısı:</span>
+                                    <span class="detail-value" id="summary-guests">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Rezervasyon ID:</span>
+                                    <span class="detail-value" id="summary-booking-id">-</span>
+                                </div>
+                            </div>
+
+                            <div class="price-breakdown">
+                                <div class="price-row">
+                                    <span class="price-label">Birim Fiyat:</span>
+                                    <span class="price-value">₺<span id="unit-price">2.450</span></span>
+                                </div>
+                                <div class="price-row">
+                                    <span class="price-label">Kişi Sayısı:</span>
+                                    <span class="price-value">×<span id="guest-count">1</span></span>
+                                </div>
+                                <div class="price-row subtotal">
+                                    <span class="price-label">Ara Toplam:</span>
+                                    <span class="price-value">₺<span id="subtotal">2.450</span></span>
+                                </div>
+                                <div class="price-row total">
+                                    <span class="price-label">Toplam:</span>
+                                    <span class="price-value">₺<span id="total-price">2.450</span></span>
+                                </div>
+                            </div>
+
+                            <div class="cancellation-policy">
+                                <h4>İptal Politikası</h4>
+                                <p>24 saat öncesine kadar ücretsiz iptal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gyg-footer">
+        <div class="gyg-footer-container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="booking-system.js"></script>
+    <script src="customer-auth.js"></script>
+</body>
+</html>

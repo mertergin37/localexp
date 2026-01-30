@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalExp - Türkiye'nin En İyi Yerel Deneyimleri | Rezervasyon Sistemi</title>
+    <meta name="description" content="LocalExp ile Türkiye'nin en güzel yerlerinde unutulmaz deneyimler yaşayın. Kapadokya, İstanbul, Antalya ve daha fazlası için hemen rezervasyon yapın.">
+    <meta name="keywords" content="LocalExp, Türkiye, yerel deneyimler, tur, rezervasyon, Kapadokya, İstanbul, Antalya">
+    <link rel="icon" type="image/png" href="Local.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20250130">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <a href="supplier.html" class="gyg-nav-btn supplier-btn" style="text-decoration: none;">
+                        <span class="gyg-nav-text">Tedarikçi olun</span>
+                    </a>
+                    <button class="gyg-nav-btn gyg-wishlist-btn" onclick="window.location.href='wishlist.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn" onclick="window.location.href='cart.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-language-btn" id="language-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span class="gyg-nav-text" id="current-language">TR/TRY ₺</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn" id="profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+            <div class="gyg-nav-menu">
+                <div class="gyg-nav-container">
+                    <div class="gyg-nav-links">
+                        <button class="gyg-nav-link" id="destinations-btn">Görülecek yerler</button>
+                        <button class="gyg-nav-link" id="activities-btn">Yapılacak Şeyler</button>
+                        <button class="gyg-nav-link" id="inspiration-btn">Gezi İlhamı</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="gyg-hero">
+            <div class="gyg-hero-background">
+                <div class="gyg-hero-overlay"></div>
+                <div class="gyg-hero-content">
+                    <div class="gyg-hero-container">
+                        <h1 class="gyg-hero-title">Yerel deneyimleri keşfedin ve rezervasyon yapın</h1>
+                        
+                        <!-- Arama Çubuğu -->
+                        <div class="gyg-search-container">
+                            <div class="gyg-search-box">
+                                <div class="search-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.35-4.35"/>
+                                    </svg>
+                                </div>
+                                <input type="text" 
+                                       placeholder="Deneyim ara... (örn: Kapadokya, balon turu, müze)" 
+                                       class="gyg-search-input" 
+                                       id="main-search"
+                                       autocomplete="off">
+                                <button class="gyg-search-button" type="button" onclick="window.location.href='experiences.html'">
+                                    <span>Ara</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                        <polyline points="12,5 19,12 12,19"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="gyg-categories">
+            <div class="gyg-categories-container">
+                <h2 class="gyg-categories-title">Popüler Kategoriler</h2>
+                <div class="gyg-categories-grid">
+                    <a href="experiences.html?category=adventure" class="gyg-category-card">
+                        <div class="gyg-category-icon">🏔️</div>
+                        <span class="gyg-category-name">Macera Turları</span>
+                    </a>
+                    <a href="experiences.html?category=culture" class="gyg-category-card">
+                        <div class="gyg-category-icon">🏛️</div>
+                        <span class="gyg-category-name">Kültür Turları</span>
+                    </a>
+                    <a href="experiences.html?category=food" class="gyg-category-card">
+                        <div class="gyg-category-icon">🍽️</div>
+                        <span class="gyg-category-name">Yemek Deneyimleri</span>
+                    </a>
+                    <a href="experiences.html?category=nature" class="gyg-category-card">
+                        <div class="gyg-category-icon">🌿</div>
+                        <span class="gyg-category-name">Doğa Turları</span>
+                    </a>
+                    <a href="experiences.html?category=entertainment" class="gyg-category-card">
+                        <div class="gyg-category-icon">🎭</div>
+                        <span class="gyg-category-name">Eğlence</span>
+                    </a>
+                    <a href="experiences.html?category=museums" class="gyg-category-card">
+                        <div class="gyg-category-icon">🖼️</div>
+                        <span class="gyg-category-name">Müzeler & Sanat</span>
+                    </a>
+                    <a href="experiences.html?category=boat" class="gyg-category-card">
+                        <div class="gyg-category-icon">🚤</div>
+                        <span class="gyg-category-name">Tekne Turları</span>
+                    </a>
+                    <a href="experiences.html?category=wellness" class="gyg-category-card">
+                        <div class="gyg-category-icon">🧘‍♀️</div>
+                        <span class="gyg-category-name">Wellness & Spa</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Basit Profil Modal -->
+    <div id="profileModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999999; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 12px; padding: 30px; max-width: 400px; width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0;">Profil</h3>
+                <button id="profile-close" style="background: none; border: none; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            <div style="text-align: center; padding: 20px;">
+                <p>Giriş yapmak için tıklayın</p>
+                <button onclick="alert('Giriş modalı açılacak')" style="background: #0066cc; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer;">Giriş Yap</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Basit Dil Modal -->
+    <div id="languageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999999; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 12px; padding: 30px; max-width: 400px; width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0;">Dil Seçimi</h3>
+                <button id="language-close" style="background: none; border: none; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button onclick="selectLanguage('tr')" style="padding: 12px; border: 1px solid #ddd; background: #f0f7ff; border-radius: 8px; cursor: pointer;">🇹🇷 Türkçe</button>
+                <button onclick="selectLanguage('en')" style="padding: 12px; border: 1px solid #ddd; background: white; border-radius: 8px; cursor: pointer;">🇺🇸 English</button>
+                <button onclick="selectLanguage('de')" style="padding: 12px; border: 1px solid #ddd; background: white; border-radius: 8px; cursor: pointer;">🇩🇪 Deutsch</button>
+                <button onclick="selectLanguage('fr')" style="padding: 12px; border: 1px solid #ddd; background: white; border-radius: 8px; cursor: pointer;">🇫🇷 Français</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="gyg-footer">
+        <div class="gyg-footer-container">
+            <p>&copy; 2026 LocalExp. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    
+    <script>
+        console.log('🚀 LocalExp Fixed Version Loading...');
+        
+        // Basit Modal İşlevleri
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                console.log('✅ Modal opened:', modalId);
+            }
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                console.log('✅ Modal closed:', modalId);
+            }
+        }
+        
+        // Dil seçimi
+        function selectLanguage(lang) {
+            console.log('🌍 Language selected:', lang);
+            const langNames = {
+                'tr': 'TR/TRY ₺',
+                'en': 'EN/USD $',
+                'de': 'DE/EUR €',
+                'fr': 'FR/EUR €'
+            };
+            
+            const currentLang = document.getElementById('current-language');
+            if (currentLang) {
+                currentLang.textContent = langNames[lang] || 'TR/TRY ₺';
+            }
+            
+            closeModal('languageModal');
+            alert('Dil değiştirildi: ' + langNames[lang]);
+        }
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ DOM loaded, setting up events...');
+            
+            // Profil butonu
+            const profileBtn = document.getElementById('profile-btn');
+            if (profileBtn) {
+                profileBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('👤 Profile button clicked');
+                    openModal('profileModal');
+                });
+                console.log('✅ Profile button event added');
+            }
+            
+            // Profil modal kapatma
+            const profileClose = document.getElementById('profile-close');
+            if (profileClose) {
+                profileClose.addEventListener('click', function() {
+                    closeModal('profileModal');
+                });
+            }
+            
+            // Dil butonu
+            const languageBtn = document.getElementById('language-btn');
+            if (languageBtn) {
+                languageBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('🌍 Language button clicked');
+                    openModal('languageModal');
+                });
+                console.log('✅ Language button event added');
+            }
+            
+            // Dil modal kapatma
+            const languageClose = document.getElementById('language-close');
+            if (languageClose) {
+                languageClose.addEventListener('click', function() {
+                    closeModal('languageModal');
+                });
+            }
+            
+            // Modal dışına tıklayınca kapatma
+            document.addEventListener('click', function(e) {
+                if (e.target.id === 'profileModal') {
+                    closeModal('profileModal');
+                }
+                if (e.target.id === 'languageModal') {
+                    closeModal('languageModal');
+                }
+            });
+            
+            // Tedarikçi butonu test
+            const supplierBtn = document.querySelector('.supplier-btn');
+            if (supplierBtn) {
+                console.log('🏪 Supplier button found:', supplierBtn.tagName);
+                supplierBtn.addEventListener('click', function(e) {
+                    console.log('🏪 Supplier button clicked!');
+                });
+            }
+            
+            // ESC tuşu ile modal kapatma
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal('profileModal');
+                    closeModal('languageModal');
+                }
+            });
+            
+            console.log('✅ All events set up successfully!');
+        });
+        
+        // Test fonksiyonu
+        function testButtons() {
+            console.log('🧪 Testing all buttons...');
+            
+            const buttons = [
+                { id: 'profile-btn', name: 'Profile' },
+                { id: 'language-btn', name: 'Language' },
+                { class: 'supplier-btn', name: 'Supplier' }
+            ];
+            
+            buttons.forEach(btn => {
+                const element = btn.id ? document.getElementById(btn.id) : document.querySelector('.' + btn.class);
+                console.log(`${btn.name} button:`, element ? '✅ Found' : '❌ Not found');
+            });
+        }
+        
+        // 2 saniye sonra test çalıştır
+        setTimeout(testButtons, 2000);
+    </script>
+</body>
+</html>

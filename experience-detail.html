@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deneyim Detayı - LocalExp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="gyg-header">
+        <nav class="gyg-navbar">
+            <div class="gyg-nav-container">
+                <div class="gyg-nav-left">
+                    <a href="index.html" class="gyg-logo">
+                        <img src="Local.png" alt="LocalExp" class="gyg-logo-img">
+                    </a>
+                </div>
+                <div class="gyg-nav-right">
+                    <button class="gyg-nav-btn gyg-wishlist-btn" onclick="window.location.href='wishlist.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span class="gyg-nav-text">İstek listesi</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-cart-btn" onclick="window.location.href='cart.html'">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="gyg-nav-text">Sepet</span>
+                        <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+                    </button>
+                    <button class="gyg-nav-btn gyg-profile-btn" id="profile-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="gyg-nav-text">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Breadcrumb -->
+        <section class="breadcrumb-section">
+            <div class="container">
+                <nav class="breadcrumb">
+                    <a href="index.html">Ana Sayfa</a>
+                    <span>/</span>
+                    <a href="experiences.html">Deneyimler</a>
+                    <span>/</span>
+                    <span id="breadcrumb-title">Deneyim Detayı</span>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Experience Detail -->
+        <section class="experience-detail">
+            <div class="container">
+                <div class="experience-info-grid">
+                    <!-- Main Content -->
+                    <div class="experience-main">
+                        <!-- Experience Header -->
+                        <div class="experience-header">
+                            <h1 class="experience-title" id="experience-title">Deneyim Yükleniyor...</h1>
+                            
+                            <div class="experience-meta">
+                                <div class="rating-large">
+                                    <span class="stars-large" id="experience-stars">⭐⭐⭐⭐⭐</span>
+                                    <span class="rating-score" id="experience-rating">4.5</span>
+                                    <span class="rating-count" id="experience-reviews">(0 yorum)</span>
+                                </div>
+                                <div class="location">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <span id="experience-location">Konum</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience Image -->
+                        <div class="experience-image">
+                            <div class="image-placeholder" id="experience-image">
+                                <div class="placeholder-image">🎯</div>
+                            </div>
+                        </div>
+
+                        <!-- Experience Description -->
+                        <div class="experience-description">
+                            <h2>Deneyim Hakkında</h2>
+                            <div class="description-content" id="experience-description">
+                                <p>Deneyim açıklaması yükleniyor...</p>
+                            </div>
+                        </div>
+
+                        <!-- Experience Highlights -->
+                        <div class="experience-highlights">
+                            <h3>Öne Çıkan Özellikler</h3>
+                            <ul id="experience-highlights-list">
+                                <li>Özellikler yükleniyor...</li>
+                            </ul>
+                        </div>
+
+                        <!-- Experience Details -->
+                        <div class="experience-details">
+                            <h3>Detaylar</h3>
+                            <div class="details-grid" id="experience-details-grid">
+                                <!-- Dinamik olarak yüklenecek -->
+                            </div>
+                        </div>
+
+                        <!-- Reviews Section -->
+                        <div class="reviews-section">
+                            <h2>Yorumlar</h2>
+                            <div class="reviews-summary">
+                                <div class="overall-rating">
+                                    <div class="rating-number" id="overall-rating">4.5</div>
+                                    <div>
+                                        <div class="rating-stars" id="overall-stars">⭐⭐⭐⭐⭐</div>
+                                        <div class="total-reviews" id="total-reviews">0 yorum</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="reviews-list" id="reviews-list">
+                                <!-- Dinamik olarak yüklenecek -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Sidebar -->
+                    <div class="booking-sidebar">
+                        <!-- Price Section -->
+                        <div class="price-section">
+                            <div class="price-large">
+                                <span class="currency">₺</span>
+                                <span class="amount" id="experience-price">0</span>
+                                <span class="per-person">kişi başı</span>
+                            </div>
+                            <div class="urgency-message" id="urgency-message" style="display: none;">
+                                ⚡ Son 24 saatte 3 kişi rezervasyon yaptı!
+                            </div>
+                        </div>
+
+                        <!-- Booking Form -->
+                        <div class="booking-form">
+                            <form id="quick-booking-form">
+                                <div class="form-group">
+                                    <label for="booking-date">Tarih Seçin</label>
+                                    <input type="date" id="booking-date" name="date" required>
+                                </div>
+                                
+                                <div class="guest-selection">
+                                    <label for="guest-count">Katılımcı Sayısı</label>
+                                    <select id="guest-count" name="guests" required>
+                                        <option value="1">1 Kişi</option>
+                                        <option value="2">2 Kişi</option>
+                                        <option value="3">3 Kişi</option>
+                                        <option value="4">4 Kişi</option>
+                                        <option value="5">5 Kişi</option>
+                                        <option value="6">6+ Kişi</option>
+                                    </select>
+                                </div>
+
+                                <div class="price-breakdown" id="price-breakdown">
+                                    <div class="price-row">
+                                        <span>Birim Fiyat:</span>
+                                        <span id="unit-price">₺0</span>
+                                    </div>
+                                    <div class="price-row">
+                                        <span>Katılımcı:</span>
+                                        <span id="guest-display">1 kişi</span>
+                                    </div>
+                                    <div class="price-row total">
+                                        <span>Toplam:</span>
+                                        <span id="total-price">₺0</span>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="cta-button large">
+                                    Rezervasyon Yap
+                                </button>
+                            </form>
+                            
+                            <div class="booking-note">
+                                <small>💳 Güvenli ödeme • 🔄 Ücretsiz iptal</small>
+                            </div>
+                        </div>
+
+                        <!-- Trust Indicators -->
+                        <div class="trust-indicators">
+                            <div class="trust-item">
+                                <div class="trust-icon">✓</div>
+                                <span>Anında onay</span>
+                            </div>
+                            <div class="trust-item">
+                                <div class="trust-icon">📱</div>
+                                <span>Mobil bilet</span>
+                            </div>
+                            <div class="trust-item">
+                                <div class="trust-icon">🔄</div>
+                                <span>24 saat ücretsiz iptal</span>
+                            </div>
+                            <div class="trust-item">
+                                <div class="trust-icon">🌟</div>
+                                <span>En iyi fiyat garantisi</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <button class="action-btn wishlist-btn" onclick="addToWishlist()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                                İstek Listesine Ekle
+                            </button>
+                            
+                            <button class="action-btn share-btn" onclick="shareExperience()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="18" cy="5" r="3"/>
+                                    <circle cx="6" cy="12" r="3"/>
+                                    <circle cx="18" cy="19" r="3"/>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                </svg>
+                                Paylaş
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 LocalExp. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="error-handler.js"></script>
+    <script src="form-validator.js"></script>
+    <script src="api-client.js"></script>
+    <script src="customer-auth.js"></script>
+    <script>
+        // Experience Detail Page Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExperienceDetail();
+            initializeBookingForm();
+        });
+
+        // Load experience detail from URL parameter
+        async function loadExperienceDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const experienceId = urlParams.get('id');
+            
+            if (!experienceId) {
+                window.location.href = 'experiences.html';
+                return;
+            }
+            
+            try {
+                const experience = await api.getExperience(experienceId);
+                
+                if (!experience) {
+                    showNotification('Deneyim bulunamadı', 'error');
+                    setTimeout(() => {
+                        window.location.href = 'experiences.html';
+                    }, 2000);
+                    return;
+                }
+                
+                displayExperience(experience);
+                
+            } catch (error) {
+                console.error('Error loading experience:', error);
+                showNotification('Deneyim yüklenirken hata oluştu', 'error');
+            }
+        }
+
+        // Display experience information
+        function displayExperience(experience) {
+            // Update page title
+            document.title = `${experience.title} - LocalExp`;
+            
+            // Update breadcrumb
+            document.getElementById('breadcrumb-title').textContent = experience.title;
+            
+            // Update header
+            document.getElementById('experience-title').textContent = experience.title;
+            document.getElementById('experience-location').textContent = experience.location;
+            
+            // Update rating
+            const rating = experience.rating || 4.5;
+            const reviewCount = experience.review_count || 0;
+            const stars = '⭐'.repeat(Math.floor(rating));
+            
+            document.getElementById('experience-stars').textContent = stars;
+            document.getElementById('experience-rating').textContent = rating;
+            document.getElementById('experience-reviews').textContent = `(${reviewCount} yorum)`;
+            document.getElementById('overall-rating').textContent = rating;
+            document.getElementById('overall-stars').textContent = stars;
+            document.getElementById('total-reviews').textContent = `${reviewCount} yorum`;
+            
+            // Update description
+            document.getElementById('experience-description').innerHTML = `<p>${experience.description}</p>`;
+            
+            // Update highlights
+            const highlights = [
+                'Profesyonel rehber eşliğinde',
+                'Güvenlik ekipmanları dahil',
+                'Fotoğraf çekimi imkanı',
+                'Küçük grup deneyimi',
+                'Hava durumu garantisi'
+            ];
+            
+            const highlightsList = document.getElementById('experience-highlights-list');
+            highlightsList.innerHTML = '';
+            highlights.forEach(highlight => {
+                const li = document.createElement('li');
+                li.textContent = highlight;
+                highlightsList.appendChild(li);
+            });
+            
+            // Update details
+            const detailsGrid = document.getElementById('experience-details-grid');
+            detailsGrid.innerHTML = `
+                <div class="detail-item">
+                    <div class="icon">⏱️</div>
+                    <div>
+                        <strong>Süre</strong>
+                        <span>${experience.duration || '3 saat'}</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="icon">👥</div>
+                    <div>
+                        <strong>Grup Boyutu</strong>
+                        <span>Maksimum 12 kişi</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="icon">🌍</div>
+                    <div>
+                        <strong>Dil</strong>
+                        <span>Türkçe, İngilizce</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="icon">🎫</div>
+                    <div>
+                        <strong>Bilet Türü</strong>
+                        <span>Mobil bilet</span>
+                    </div>
+                </div>
+            `;
+            
+            // Update price
+            const price = experience.price || 0;
+            document.getElementById('experience-price').textContent = price.toLocaleString('tr-TR');
+            document.getElementById('unit-price').textContent = `₺${price.toLocaleString('tr-TR')}`;
+            document.getElementById('total-price').textContent = `₺${price.toLocaleString('tr-TR')}`;
+            
+            // Store experience data
+            window.currentExperience = experience;
+            
+            // Load reviews
+            loadReviews(experience.id);
+        }
+
+        // Load reviews
+        function loadReviews(experienceId) {
+            const demoReviews = [
+                {
+                    id: 1,
+                    user: 'Ahmet K.',
+                    rating: 5,
+                    date: '2024-01-15',
+                    comment: 'Harika bir deneyimdi! Rehberimiz çok bilgiliydi ve manzara nefes kesiciydi.'
+                },
+                {
+                    id: 2,
+                    user: 'Elif S.',
+                    rating: 4,
+                    date: '2024-01-10',
+                    comment: 'Çok güzel bir aktivite. Sadece hava biraz soğuktu ama yine de keyifli geçti.'
+                },
+                {
+                    id: 3,
+                    user: 'Mehmet Y.',
+                    rating: 5,
+                    date: '2024-01-05',
+                    comment: 'Mükemmel organizasyon! Kesinlikle tavsiye ederim.'
+                }
+            ];
+            
+            const reviewsList = document.getElementById('reviews-list');
+            reviewsList.innerHTML = '';
+            
+            demoReviews.forEach(review => {
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'review-item';
+                reviewElement.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <strong>${review.user}</strong>
+                            <div class="review-date">${formatDate(review.date)}</div>
+                        </div>
+                        <div class="review-rating">${'⭐'.repeat(review.rating)}</div>
+                    </div>
+                    <div class="review-text">${review.comment}</div>
+                `;
+                reviewsList.appendChild(reviewElement);
+            });
+        }
+
+        // Initialize booking form
+        function initializeBookingForm() {
+            const form = document.getElementById('quick-booking-form');
+            const dateInput = document.getElementById('booking-date');
+            const guestSelect = document.getElementById('guest-count');
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            
+            // Update price when guest count changes
+            guestSelect.addEventListener('change', updatePrice);
+            
+            // Form submission
+            form.addEventListener('submit', handleBookingSubmit);
+            
+            // Initial price update
+            updatePrice();
+        }
+
+        // Update price calculation
+        function updatePrice() {
+            if (!window.currentExperience) return;
+            
+            const guestCount = parseInt(document.getElementById('guest-count').value);
+            const unitPrice = window.currentExperience.price;
+            const totalPrice = unitPrice * guestCount;
+            
+            document.getElementById('guest-display').textContent = `${guestCount} kişi`;
+            document.getElementById('total-price').textContent = `₺${totalPrice.toLocaleString('tr-TR')}`;
+        }
+
+        // Handle booking form submission
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            
+            if (!window.currentExperience) {
+                showNotification('Deneyim bilgileri yüklenemedi', 'error');
+                return;
+            }
+            
+            const formData = new FormData(e.target);
+            const date = formData.get('date');
+            const guests = parseInt(formData.get('guests'));
+            
+            if (!date) {
+                showNotification('Lütfen tarih seçin', 'error');
+                return;
+            }
+            
+            // Create booking data
+            const bookingData = {
+                experienceId: window.currentExperience.id,
+                experienceName: window.currentExperience.title,
+                date: date,
+                guests: guests,
+                price: window.currentExperience.price,
+                totalPrice: window.currentExperience.price * guests,
+                bookingId: generateBookingId()
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('currentBooking', JSON.stringify(bookingData));
+            
+            // Redirect to booking form
+            window.location.href = 'booking-form.html';
+        }
+
+        // Add to wishlist
+        async function addToWishlist() {
+            if (!window.currentExperience) return;
+            
+            const currentUser = api.getCurrentUser();
+            if (!currentUser) {
+                showNotification('İstek listesine eklemek için giriş yapmalısınız', 'error');
+                return;
+            }
+            
+            try {
+                // Simulate API call
+                const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+                const exists = wishlist.find(item => item.id === window.currentExperience.id);
+                
+                if (exists) {
+                    showNotification('Bu deneyim zaten istek listenizde', 'info');
+                    return;
+                }
+                
+                wishlist.push(window.currentExperience);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                
+                showNotification('İstek listesine eklendi!', 'success');
+                
+            } catch (error) {
+                console.error('Wishlist error:', error);
+                showNotification('İstek listesine eklenirken hata oluştu', 'error');
+            }
+        }
+
+        // Share experience
+        function shareExperience() {
+            if (!window.currentExperience) return;
+            
+            const shareText = `${window.currentExperience.title}\n\n${window.currentExperience.location} - ${window.currentExperience.price}₺'den başlayan fiyatlarla\n\nLocalExp'te rezervasyon yapın: ${window.location.href}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: window.currentExperience.title,
+                    text: shareText,
+                    url: window.location.href
+                }).then(() => {
+                    showNotification('Deneyim paylaşıldı!', 'success');
+                }).catch(error => {
+                    console.error('Share error:', error);
+                    copyToClipboard(shareText);
+                });
+            } else {
+                copyToClipboard(shareText);
+            }
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('Link panoya kopyalandı!', 'success');
+                }).catch(() => {
+                    fallbackCopyToClipboard(text);
+                });
+            } else {
+                fallbackCopyToClipboard(text);
+            }
+        }
+
+        // Fallback copy to clipboard
+        function fallbackCopyToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showNotification('Link panoya kopyalandı!', 'success');
+            } catch (err) {
+                showNotification('Kopyalama başarısız', 'error');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('tr-TR');
+        }
+
+        function generateBookingId() {
+            return 'LXP' + Date.now().toString().slice(-6);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
